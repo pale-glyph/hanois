@@ -18,7 +18,7 @@ The SolidJS client accesses application capabilities through a Backend for Front
 
 ## Kubernetes service identity
 
-Infrastructure owns an internal authentication service that validates workload identity for the API; the internet-facing API pod does not need Kubernetes API access. See [Kubernetes authentication service](../domains/infrastructure/kubernetes-auth.md). Hanois authorises verified service identities for specific operations. API keys are out of scope for now.
+The API validates workload identity locally using operator-provisioned public keys, without Kubernetes API access for this flow. See [Kubernetes workload authentication](../domains/infrastructure/kubernetes-auth.md). Hanois authorises verified service identities for specific operations. API keys are out of scope for now.
 
 ## Main application API: identity and access
 
