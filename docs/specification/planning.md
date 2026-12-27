@@ -16,7 +16,7 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 
 ## Daily view
 
-- Show the selected day's meals and activities in an ordered timeline, such as breakfast, gym, lunch and dinner.
+- Show the selected day's meals and activities in an ordered timeline, such as breakfast, gym, lunch and dinner. Items may have a broad timebox such as morning, lunch, dinner or evening; exact scheduled times are not required.
 - Let the user open a timeline item to act on it; opening a workout gives access to its exercises and lets the user check them off.
 - Let the user mark supplements as taken using a single daily button. Individual supplement tracking is out of scope.
 - Do not record an uncompleted planned meal as missed at the end of the day.
@@ -46,7 +46,7 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 ## Open questions
 
 - How are a planned item and its completion displayed after the plan is edited or the linked log is corrected or removed?
-- How is the order of timeline items set, and are times required?
+- How is the order of timeline items set, and are timeboxes fixed or user-defined?
 - How does an exercise checklist relate to individual set completion and partial workout sessions?
 - How are available source updates presented and applied to existing templates and weekly plans?
 
