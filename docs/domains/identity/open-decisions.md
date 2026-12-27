@@ -1,28 +1,22 @@
-# Identity and Access: open decisions
+# Identity and Access: outstanding work
 
-These decisions remain open. V1 requirements and agreed policies are in the [Identity specification](specification.md) and [data model](data-model.md).
+Status: work checklist. Agreed product requirements are in the [specification](specification.md); [design proposals](design-proposals.md) offer concrete starting points and are not decisions.
 
-## Bootstrap and recovery
+## V1 decisions and design
 
-- What is the exact operator recovery procedure and email comparison policy?
-- How are bootstrap email secret rotation and administrator recovery handled without transferring the existing account automatically?
+- [ ] **Administrator recovery and bootstrap comparison:** agree an operator-controlled recovery procedure and conservative email matching policy. Preserve the existing user ID and never transfer access merely because the bootstrap secret changes.
+- [ ] **Session storage and revocation:** agree Redis key and credential-verifier format, atomic idle refresh, expiry and user-wide revocation. Limits are already agreed: seven days idle and 30 days absolute.
+- [ ] **BFF security:** select cookie settings and a CSRF approach compatible with the Google callback; decide the OIDC library and server-side authentication-attempt store.
+- [ ] **Profile handling:** decide how missing provider claims behave. The agreed V1 profile has display name and email, refreshed at sign-in.
+- [ ] **Google Health connection:** decide whether a user may authorise a different Google identity to the one used for sign-in. Health Data owns credentials; separate consent is already required.
+- [ ] **Identity events:** identify any real consumers before committing to events, payloads or an outbox flow.
+- [ ] **Finalize contracts and data model:** confirm proposed tables and indexes, exact session representation, error outcomes, concurrency semantics and domain actor context.
+- [ ] **Acceptance and verification:** turn the scenarios in [design proposals](design-proposals.md) into testable acceptance criteria and resolve dependencies on session storage and provider configuration.
 
-## Sessions and browser security
+## Deferred beyond V1
 
-- What Redis key and credential-verifier design should sessions use?
-- How are the seven-day inactivity timeout, 30-day maximum and Redis expiry implemented, including user-wide revocation?
-- What exact cookie configuration, CSRF implementation and libraries should V1 use?
-- Where is short-lived authentication-attempt state stored, and how are callback correlation, replay prevention and redirect allowlisting implemented?
+- [ ] Invitation and additional-user onboarding.
+- [ ] User deletion and disablement interfaces, cross-domain cleanup and shared-content ownership on account removal.
+- [ ] Multi-provider account linking and unlinking, including protection against losing the last sign-in method.
 
-## Account and profile
-
-- How are missing or changed Google profile claims handled, and how long is profile data retained after account removal?
-- For a future release, what are account disablement and deletion policies, including session revocation, shared-content ownership and cross-domain notification?
-
-## Integrations and events
-
-- How will future sign-in providers and account linking be supported without unsafe implicit linking? Can a user unlink the last identity?
-- How are sign-in identities and Health Data provider connections associated without implicit health-data access?
-- Which Identity events are necessary, if any, and what are their privacy and delivery requirements?
-
-Additional-user onboarding, invitations, and user deletion and disablement interfaces are deferred from V1.
+These deferred capabilities must not be enabled implicitly through email-based account linking.
