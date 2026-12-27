@@ -8,6 +8,14 @@ Hanois is an open-source, self-hosted health data platform. It aims to give peop
 
 The long-term vision combines a health data hub with a dashboard: people can store and explore their data and use it outside Hanois.
 
+## Application approach
+
+Hanois will start as a web application with routine synchronisation. Developing a dedicated Android app is deferred for later consideration.
+
+Health Connect is an on-device Android data store accessed through Android APIs. A web application or server alone is not a direct Health Connect client. A suitable existing bridge or another data source must be investigated to support routine sync without developing an Android app. The integration approach and whether it can satisfy the first-release goals remain open.
+
+Reference: [Health Connect architecture](https://developer.android.com/health-and-fitness/health-connect/architecture).
+
 ## First release
 
 The first release should support an end-to-end journey:
@@ -30,7 +38,7 @@ The exact data available from Health Connect, including historical data and spec
 
 ## Open questions
 
-- How will Hanois access Health Connect data and synchronise it with a self-hosted instance?
+- Can an existing Android bridge synchronise Health Connect data to Hanois, or is another source needed?
 - What permissions and platform restrictions apply, including access to historical data?
 - How should synchronisation handle offline periods, retries, updates and deletions?
 - Which data sources, units and workout details should be supported initially?
