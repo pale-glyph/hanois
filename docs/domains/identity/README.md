@@ -3,4 +3,5 @@
 - [Specification](specification.md)
 - [Data model](data-model.md)
 - [Service contracts](service-contracts.md)
-- [Open decisions](open-decisions.md)
+- [Outstanding work](open-decisions.md)
+- [Design proposals and verification scenarios](design-proposals.md)
