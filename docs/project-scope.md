@@ -56,13 +56,13 @@ The exact available data, historical coverage and sync behaviour remain to be co
 
 Users plan and create named workouts in advance, choosing their own exercises and setting initial sets, repetitions and weights rather than relying on automatically selected exercises. On a given day, they start and perform a session of a chosen workout. Hanois should provide simple controls to:
 
-- Increase weights.
-- Increase repetitions.
-- Deload.
+- Increase weight across all sets of the selected exercise, reducing repetitions at the same time.
+- Increase repetitions across all sets of the selected exercise.
+- Deload all sets of the selected exercise.
 
 During a workout, default each exercise's sets, repetitions and weights to the user's most recent performance of that exercise, and allow the user to override the numbers performed. This default is based on the exercise, including when it appears in another workout. When an exercise has no previous performance, use the values entered while planning as the starting point; the user can edit them during the session. Each row represents one set, with editable fields for repetitions and weight; users can add or remove set rows. Include a cooldown/rest timer that the user starts manually.
 
-The timer's remaining behaviour and the size and scope of progression adjustments are not yet defined. Workout creation and history need further scoping, including the behaviour of adjustments.
+The timer's remaining behaviour and the amounts used for progression and deload adjustments are not yet defined. Workout creation and history need further scoping, including the amounts and persistence of adjustments.
 
 ## Open questions
 
