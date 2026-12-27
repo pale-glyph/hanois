@@ -4,7 +4,7 @@ Status: proposed design for review.
 
 ## Ownership
 
-Timeline owns an event-driven, rebuildable Redis projection for the daily view. Planning, Workouts, Nutrition and Health Data retain authoritative records. Timeline accepts contributions from future sources through the same integration boundary.
+Timeline owns an event-driven PostgreSQL projection in its own domain database for the daily view. Planning, Workouts, Nutrition and Health Data retain authoritative records. Timeline accepts contributions from future sources through the same integration boundary.
 
 ## Integration events
 
@@ -14,11 +14,11 @@ Timeline identifies entries by source domain and source item ID, scoped to the u
 
 ## Consumption and delivery
 
-Timeline consumes events from JetStream with a durable consumer. Acknowledge an event only after the Redis update succeeds. Delivery may be repeated; a failure is retried according to the consumer policy. Event versions, per-item version checks and idempotent application protect against duplicates and out-of-order events. Retry limits, failure visibility and grouping rules remain to be specified.
+Timeline consumes events from JetStream with a durable consumer. Apply the projection changes, item versions and any processed-event markers in a single PostgreSQL transaction. Acknowledge an event only after the transaction commits. Delivery may be repeated; a failure is retried according to the consumer policy. Event versions, per-item version checks and idempotent application protect against duplicates and out-of-order events. Retry limits, failure visibility and grouping rules remain to be specified.
 
-## Rebuilding after Redis loss
+## Rebuilding the projection
 
-Redis is not authoritative. Rebuild the projection from source-domain snapshots, not by assuming JetStream retains all events forever. Each source domain exposes a paginated way to enumerate its current timeline-relevant items for a user and date range, including source item versions. Rebuilds can happen on demand for requested days; normal event consumption also continues.
+The PostgreSQL projection is durable, but source domains remain authoritative. Rebuild the projection from source-domain snapshots, not by assuming JetStream retains all events forever. Each source domain exposes a paginated way to enumerate its current timeline-relevant items for a user and date range, including source item versions. The scope and scheduling of rebuilds remain open; normal event consumption can continue.
 
 To avoid a snapshot racing with incoming changes, apply both snapshots and events with the same per-item version checks. A rebuild must not replace a whole day blindly: merge individual items, and account for deletions via versioned removal information or a replay/catch-up barrier. A specific rebuild protocol and source consistency guarantees must be chosen before implementation. If reconstruction is incomplete, do not present a partially rebuilt view as complete.
 
