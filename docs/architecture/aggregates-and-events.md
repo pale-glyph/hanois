@@ -54,7 +54,7 @@ Each source publishes through its own transactional outbox. A versioned envelope
 
 Payloads are proposals; exact fields and privacy needs require review. Update events carry the current timeline-facing snapshot, while removal events carry the source item identity, version and affected date information.
 
-For V1, each relevant event triggers a rebuild of the affected user's timeline from current source-domain data. Timeline commits the rebuilt projection before acknowledging the JetStream message. Duplicate events may trigger additional rebuilds. Rebuilds use an atomic per-user lock held through projection commit; events received during a rebuild must still result in a subsequent rebuild. Lock recovery and source consistency remain to be designed. Grouping is derived and never confirms planned activity automatically.
+For V1, each relevant event triggers a rebuild of the affected user's daily timeline from current source-domain data; moving an item between days rebuilds both affected days. Timeline commits the rebuilt projection before acknowledging the JetStream message. Duplicate events may trigger additional rebuilds. Rebuilds use an atomic per-user, per-day lock held through projection commit; events received during a rebuild must still result in a subsequent rebuild. Lock recovery and source consistency remain to be designed. Grouping is derived and never confirms planned activity automatically.
 
 ## Open decisions
 
