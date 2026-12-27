@@ -10,9 +10,8 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 ## Processes
 
-- **Infrastructure authentication service:** standalone internal service that validates Kubernetes workload identities on behalf of the API; see [Kubernetes authentication](../domains/infrastructure/kubernetes-auth.md).
 - **Frontend:** SolidJS application for the Hanois user experience.
-- **Application:** C# process hosting the API and exposing domain capabilities, including Timeline queries, to the frontend. Its internal domain organisation remains to be designed.
+- **Application:** C# process hosting the API and exposing domain capabilities, including Timeline queries, to the frontend. It validates Kubernetes workload tokens locally using operator-provisioned public keys; see [Kubernetes workload authentication](../domains/infrastructure/kubernetes-auth.md). Its internal domain organisation remains to be designed.
 - **Timeline worker:** standalone event-consuming process that maintains the Timeline domain's PostgreSQL projection. Timeline queries are served by the API in the main application process.
 - **Sync scheduler:** a Kubernetes CronJob calls an API to queue Google Health sync jobs on the agreed 15-minute schedule.
 - **Google Health worker:** separate, queue-driven process responsible for Google Health integration work. Multiple worker instances can run in parallel. The worker is part of the Health Data domain despite running as a separate process. It accesses that domain's PostgreSQL database directly using its own write-capable database user. Jobs are delivered through NATS JetStream. Each user can have at most one pending or running sync job; scheduled and manual duplicate requests are coalesced. If a worker fails during a sync, discard the failed attempt and requeue the user's job for retry, up to a maximum retry count. When retries are exhausted, raise an issue; alert delivery is out of scope. The retry count, issue representation, enforcement and failure detection remain to be designed.
