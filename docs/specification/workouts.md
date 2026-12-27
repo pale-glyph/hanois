@@ -4,7 +4,7 @@ Status: working draft.
 
 ## Routines and exercises
 
-- Users create named routines containing an ordered list of exercises, with planned sets, repetitions, weights and a rest duration for each exercise.
+- Users create named routines containing an ordered list of exercises, with planned sets, repetitions, weights and a rest duration for each exercise. A routine may contain the same exercise more than once.
 - The app provides a built-in exercise list and supports user-created exercises. Exercises are shared across the installation; their creator or an administrator can edit or archive them.
 - A routine uses copies of versioned exercise information. Changes to the original do not silently change the routine.
 
