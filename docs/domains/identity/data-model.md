@@ -93,12 +93,6 @@ Bootstrap must be atomic: concurrent first sign-ins cannot create multiple initi
 
 ## Open decisions
 
-- What is the exact operator recovery procedure and email comparison policy?
-- For a future release, what are account lifecycle and deletion policies, and how are other domains notified?
-- What Redis session key design, expiry implementation, cookie and CSRF controls apply?
-- How are missing profile claims handled and profile data retained after account removal?
-- Can one user link multiple identities or unlink the last identity, and how are additional providers introduced?
-- How are signing-in identities and Health Data provider connections associated without implicit access?
-- Which Identity events are necessary, if any, and what are their privacy and delivery requirements?
+See [Identity open decisions](open-decisions.md).
 
 See [Identity specification](specification.md), [service contracts](service-contracts.md), [workload authentication](../infrastructure/kubernetes-auth.md) and [cross-domain data model](../../architecture/data-model.md).
