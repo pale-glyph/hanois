@@ -54,7 +54,7 @@ The exact available data, historical coverage and sync behaviour remain to be co
 
 ## Workouts
 
-Users plan and create named workouts in advance, choosing their own exercises and setting initial sets, repetitions and weights rather than relying on automatically selected exercises. Hanois provides a built-in exercise list and allows users to create their own exercises. On a given day, they start and perform a session of a chosen workout. Hanois should provide simple controls to:
+Users plan and create named workouts in advance, choosing their own exercises and setting initial sets, repetitions and weights rather than relying on automatically selected exercises. Hanois provides a built-in exercise list and allows users to create their own exercises. Custom exercises are private to their creator. On a given day, they start and perform a session of a chosen workout. Hanois should provide simple controls to:
 
 - Increase each set's weight by one available weight step and reduce its reps by one, with a minimum of one rep.
 - Increase repetitions by one per set.
