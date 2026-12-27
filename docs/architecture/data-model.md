@@ -9,7 +9,7 @@ Status: initial working draft. This describes domain ownership and conceptual re
 
 ## Planning
 
-- **Weekly template:** a user's reusable arrangement of planned items across a week.
+- **Weekly template:** a user's reusable arrangement of planned items across a week. A user can maintain multiple templates.
 - **Weekly plan:** a user's plan for a particular week, created from a template and editable independently.
 - **Planned item:** an ordered item in a plan or template, with an optional broad timebox and a type such as meal, workout, cardio, sport or measurement. It stores the relevant snapshot when using versioned content.
 - **Plan completion:** records a user's confirmation for a planned item, with links to associated records where applicable. A completed planned item can be moved to correct its date; its associated record's date is also corrected.
