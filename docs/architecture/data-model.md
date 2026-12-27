@@ -2,6 +2,10 @@
 
 Status: initial working draft. This describes domain ownership and conceptual relationships, not final database tables or schemas. Each domain owns its own PostgreSQL database; cross-domain identifiers and snapshots are integration data, not cross-database foreign keys.
 
+## Versioned documents
+
+Plans and related definitions are to be stored as versioned JSON documents. The exact set of document types, PostgreSQL representation, version metadata, update and query patterns remain to be designed. Document versions must support copied snapshots and preserve historical records as specified.
+
 ## Identity and Access
 
 - **User:** Hanois account with an identity and role. The first user is an administrator.
@@ -55,6 +59,7 @@ Timeline owns its PostgreSQL projection; source domains remain authoritative. Ev
 ## Cross-domain questions
 
 - Which aggregate boundaries and invariants apply within each domain?
+- Which definitions are versioned JSON documents, and how are document schema versions and content revisions represented?
 - What exact identity and version information travels in copies and integration events?
 - How should a planned item refer to multiple related records, corrections and grouped activities?
 - How are date, time zone and ordering represented consistently across domains?
