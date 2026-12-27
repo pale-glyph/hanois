@@ -10,9 +10,9 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 
 - A user can create a reusable weekly template containing planned meals, workout routines, cardio and sport sessions.
 - A user can apply a template to a particular week. If that week already has a plan, Hanois asks for confirmation before the newly applied template replaces it. If the user cancels, the existing plan remains unchanged. Existing food logs and workout records are preserved.
-- The resulting week's plan can be changed without changing the template. A user can move a planned workout to another day in that week, including after completion, to correct a recording mistake. Moving a completed workout also updates the associated session's recorded date; its recorded exercise results remain unchanged.
+- The resulting week's plan can be changed without changing the template. A user can move a planned workout, meal, cardio activity or sport session to another day in that week, including after completion, to correct a recording mistake. Moving a completed item also updates the date of its associated record; its recorded results and nutrition values remain unchanged.
 - Plans use copies of versioned content. A change to a shared source does not silently change an existing plan. When an updated version is available, the plan can offer the user a choice to use it.
-- Editing or removing a planned item does not change existing food logs or workout records.
+- Apart from correcting the date when a completed item is moved, editing or removing a planned item does not change existing food logs or workout records.
 
 ## Daily view
 
