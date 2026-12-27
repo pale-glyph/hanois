@@ -14,6 +14,7 @@ Identity manages Hanois users, human sign-in, application sessions and roles. It
 - Users own their personal plans, templates, routines, sessions, food logs and health data. Shared food, meal and exercise definitions can be edited or archived by their creator or an administrator.
 - Signing in to Hanois does not itself authorise Google Health access; the user grants that separately. The Health Data connection must use the same verified Google identity as Hanois sign-in.
 - User deletion and disablement interfaces are deferred from V1; future lifecycle and cross-domain effects remain to be designed.
+- Identity publishes no integration events in V1.
 - Workloads use Kubernetes service-account identity rather than human sessions; API keys are out of scope.
 
 ## Proposed sign-in flow
