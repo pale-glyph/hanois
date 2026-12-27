@@ -23,4 +23,4 @@ Status: working draft.
 - How should users without permission request completion of an incomplete shared food?
 - How are incomplete, missing or delayed calorie-burn data handled?
 
-See [project scope](../project-scope.md) and [planning](planning.md) for related decisions.
+See [project scope](../../project-scope.md) and [planning](../planning/specification.md) for related decisions.

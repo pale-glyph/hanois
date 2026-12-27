@@ -65,4 +65,4 @@ For V1, each relevant event triggers a rebuild of the affected user's daily time
 - How are plan completion and associated cross-domain records reconciled on partial failures?
 - Which timezone and date semantics apply to planned items, recorded sessions and imported records?
 
-See [data model](data-model.md), [Timeline design](timeline.md), and [domain boundaries](domains.md).
+See [data model](data-model.md), [Timeline design](../domains/timeline/architecture.md), and [domain boundaries](domains.md).

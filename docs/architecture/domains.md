@@ -27,4 +27,4 @@ Health Data retains the original Google Health data alongside its Hanois represe
 - How does Timeline consume events, update and rebuild its PostgreSQL projection, and incorporate additional systems?
 - Where do dashboard composition and calorie-target calculations belong?
 
-See [architecture overview](overview.md) and [planning specification](../specification/planning.md).
+See [architecture overview](overview.md) and [planning specification](../domains/planning/specification.md).

@@ -1,0 +1,15 @@
+# Hanois documentation
+
+- [Project scope](project-scope.md)
+- [Project plan](project-plan.md)
+- [Cross-domain architecture](architecture/overview.md)
+- [Domain boundaries](architecture/domains.md)
+
+## Domains
+
+- [identity](domains/identity/README.md)
+- [planning](domains/planning/README.md)
+- [workouts](domains/workouts/README.md)
+- [nutrition](domains/nutrition/README.md)
+- [health data](domains/health-data/README.md)
+- [timeline](domains/timeline/README.md)
