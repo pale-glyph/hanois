@@ -7,7 +7,7 @@ Status: working draft.
 - Users can create meals from ingredients and define custom foods. Meals and custom foods are shared across the installation; their creator or an administrator can edit or archive them.
 - Hanois imports a known Open Food Facts CSV as a food data source.
 - A meal's nutrition comes from its ingredients. Meals retain copied ingredient nutrition values rather than changing automatically when a source food changes.
-- When required nutritional values are missing from a food's data, Hanois asks the user to provide them. Supplied values update the shared food as a new version; existing snapshots and historical logs remain unchanged. Which values are required remains an open question.
+- When required nutritional values are missing from a food's data, Hanois asks the user to provide them. The food's creator or an administrator can supply values to update the shared food as a new version; existing snapshots and historical logs remain unchanged. Other users cannot update the shared food. Which values are required remains an open question.
 
 ## Logging and targets
 
@@ -19,7 +19,7 @@ Status: working draft.
 
 ## Open questions
 
-- Which nutrition values must be provided, and may users continue with incomplete values?
+- Which nutrition values must be provided, and may users continue with incomplete values, including when they lack permission to update the shared food?
 - How are ingredient quantities, servings and units specified and converted?
 - How are macro percentages calculated and compared with targets?
 - How are incomplete, missing or delayed calorie-burn data handled?
