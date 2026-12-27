@@ -26,6 +26,10 @@ Health Connect is an on-device Android data store accessed through Android APIs.
 
 References: [Health Connect architecture](https://developer.android.com/health-and-fitness/health-connect/architecture), [Google Health API overview](https://developers.google.com/health/about), and [Google's integration guidance](https://developer.android.com/health-and-fitness/health-connect/migration/fit).
 
+## Deployment
+
+V1 targets users comfortable self-hosting software. The initial intended deployment environment is Kubernetes. Packaging and deployment details remain to be defined.
+
 ## Users and data ownership
 
 A self-hosted Hanois installation supports multiple users. Each user has their own account and private health data; one user's data must not be accessible to another user by default. The first user to register becomes the installation administrator. Additional users join by invitation, keeping registration private by default. Shared exercises, meals and custom foods can be edited or deleted by their creator or an administrator. The details of invitations and administration remain open questions.
