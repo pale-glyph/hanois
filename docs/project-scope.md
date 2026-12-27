@@ -28,7 +28,7 @@ References: [Health Connect architecture](https://developer.android.com/health-a
 
 ## Users and data ownership
 
-A self-hosted Hanois installation supports multiple users. Each user has their own account and private health data; one user's data must not be accessible to another user by default. The first user to register becomes the installation administrator. Additional users join by invitation, keeping registration private by default. Shared exercises, meals and custom foods are editable by their creator or an administrator. The details of invitations, deletion and administration remain open questions.
+A self-hosted Hanois installation supports multiple users. Each user has their own account and private health data; one user's data must not be accessible to another user by default. The first user to register becomes the installation administrator. Additional users join by invitation, keeping registration private by default. Shared exercises, meals and custom foods can be edited or deleted by their creator or an administrator. The details of invitations and administration remain open questions.
 
 ## Authentication and data access
 
@@ -86,7 +86,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - How should ingredient quantities, portions and nutrition totals work?
 - How should meal consumption be recorded, edited or deleted?
 - How should users create and manage shared custom foods?
-- Who can delete shared exercises, meals and custom foods, and how should changes affect existing routines and meal plans?
+- How should changes or deletion of shared exercises, meals and custom foods affect existing routines and meal plans?
 - How should Hanois handle workouts available from Google Health alongside first-party workouts?
 - What Google Cloud, OAuth verification, and self-hosted deployment requirements apply to sign-in and health data access?
 - How should Hanois accounts, Google sign-in and Google Health data connections be linked, and what happens if access is revoked?
