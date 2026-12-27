@@ -26,8 +26,8 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 
 - Show daily steps and progress toward a step goal. Verify whether the goal is available from Google Health; if not, the user can set one in Hanois.
 - Show calorie burn alongside logged calorie intake.
-- Estimate daily burn from the average of the previous seven completed days, excluding the current day, to calculate an estimated intake target using the user's chosen deficit. Label the result as an estimate.
-- When insufficient burn history is available, use a clearly labelled provisional sex-based fallback. The fallback values and transition to the seven-day average remain open.
+- Estimate daily burn from available data in the previous seven completed days, excluding the current day. Exclude days without burn data from the average; use the average of the days that have data to calculate an estimated intake target using the user's chosen deficit. Label the result as an estimate.
+- When none of the previous seven completed days has usable burn data, use a clearly labelled provisional sex-based fallback. The fallback values remain open.
 
 ## Open questions
 
@@ -36,7 +36,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 - How should sync detect deletions and handle duplicate data, retries and delayed or missing readings?
 - How should temporary connection failures be distinguished from revoked or expired access?
 - What matching rules should determine automatic activity grouping, and how should uncertain matches be handled?
-- How is the seven-day burn average calculated with incomplete data, and what fallback values apply?
+- What sex-based fallback values apply when no usable burn history is available, and how is a day's data determined to be usable?
 - What Google Cloud and OAuth requirements apply to a self-hosted installation?
 
 See [project scope](../project-scope.md), [planning](planning.md) and [nutrition](nutrition.md).
