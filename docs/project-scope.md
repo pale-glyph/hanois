@@ -12,20 +12,20 @@ The long-term vision combines a health data hub with a dashboard: people can sto
 
 Hanois will start as a web application with routine synchronisation. Developing a dedicated Android app is deferred for later consideration.
 
-Health Connect is an on-device Android data store accessed through Android APIs. A web application or server alone is not a direct Health Connect client. A suitable existing bridge or another data source must be investigated to support routine sync without developing an Android app. The integration approach and whether it can satisfy the first-release goals remain open.
+Health Connect is an on-device Android data store accessed through Android APIs. A web application or server alone is not a direct Health Connect client. The Google Health API is a candidate for server-side integration using Google OAuth. It can provide Google Health account data, but access to all data held in Health Connect, including data from third-party sources, must not be assumed. Evaluate its data coverage and access requirements before choosing the integration.
 
-Reference: [Health Connect architecture](https://developer.android.com/health-and-fitness/health-connect/architecture).
+References: [Health Connect architecture](https://developer.android.com/health-and-fitness/health-connect/architecture), [Google Health API overview](https://developers.google.com/health/about), and [Google's integration guidance](https://developer.android.com/health-and-fitness/health-connect/migration/fit).
 
 ## First release
 
 The first release should support an end-to-end journey:
 
-1. Import available historical data from Android Health Connect.
-2. Keep the Hanois copy in sync as new data becomes available in Health Connect.
+1. Import available historical health data, with Google Health API under evaluation as a source.
+2. Keep the Hanois copy in sync as new data becomes available.
 3. View the data and changes over time in a dashboard.
 4. Export data held by Hanois for use elsewhere.
 
-Health Connect is a priority integration. People can continue using the devices and apps that contribute data to it while Hanois maintains its own copy of the data made available through the integration.
+Health Connect data remains a priority. People should be able to continue using their existing devices and apps while Hanois maintains its own copy of available data. Whether Google Health API exposes the required third-party data needs verification.
 
 ### Initial data and dashboard
 
@@ -38,7 +38,9 @@ The exact data available from Health Connect, including historical data and spec
 
 ## Open questions
 
-- Can an existing Android bridge synchronise Health Connect data to Hanois, or is another source needed?
+- Does the Google Health API expose the required measurements and activity, including data originating in Health Connect and third-party scales?
+- What Google Cloud, OAuth verification, and self-hosted deployment requirements apply?
+- If coverage is incomplete, can an existing Android bridge or another source fill the gaps?
 - What permissions and platform restrictions apply, including access to historical data?
 - How should synchronisation handle offline periods, retries, updates and deletions?
 - Which data sources, units and workout details should be supported initially?
