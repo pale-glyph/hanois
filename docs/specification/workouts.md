@@ -27,12 +27,11 @@ Status: working draft.
 
 ## Boundaries
 
-Gym equipment configuration and dedicated progression or deload buttons are out of scope for V1.
+Gym equipment configuration, timed sets and dedicated progression or deload buttons are out of scope for V1. Workout sets are repetition-based.
 
 ## Open questions
 
 - How should exercises be reordered while creating or editing a routine?
-- Should duration-based sets be supported, and how are their values represented?
 - How should the app present local and server versions when resolving a workout conflict?
 - How should session times be compared to Google Health activities when reconciling them?
 
