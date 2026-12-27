@@ -31,7 +31,7 @@ Google Health connection remains an explicit separate action. A signed-in user c
 - Signing out invalidates the Hanois session. It does not automatically disconnect Google Health or delete its data.
 - Disabled, expired or revoked sessions cannot access protected operations. Sessions are stored as keyed Redis records; exact expiry remains open. Losing Redis sessions signs users out without deleting accounts or Health Data connections.
 - Missing/invalid identity is distinguished from an authenticated actor lacking permission. Avoid exposing another user's data through errors.
-- Initial administrator provisioning must be safe under concurrent first sign-ins. The configured secret and verified email gate the initial identity; a publicly reachable first-visitor-wins flow is not used.
+- Initial administrator provisioning must be safe under concurrent first sign-ins. The configured secret and verified email gate the initial identity; a publicly reachable first-visitor-wins flow is not used. Once linked, the user is identified by the verified provider issuer and subject. Changing the bootstrap secret later does not transfer or change the existing administrator account. Recovery requires an explicit operator action, not a new first-user signup.
 
 ## Acceptance scenarios
 
@@ -45,7 +45,7 @@ Google Health connection remains an explicit separate action. A signed-in user c
 
 ## Open decisions
 
-- How are bootstrap email matching, secret rotation and administrator recovery handled?
+- What is the exact operator recovery procedure and email comparison policy?
 - What Redis key design, expiry, cookie and CSRF strategy should V1 use?
 - Which Google identity attributes are retained, and what are their lifecycle and retention rules?
 - How are future sign-in providers and account linking supported without unsafe implicit linking?
