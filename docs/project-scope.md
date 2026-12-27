@@ -36,7 +36,7 @@ V1 is intended for a single user in practice, but the platform must support mult
 
 ## Versions and copies
 
-Shared content is versioned. When a shared item is used in another item or plan, its relevant data is copied as a snapshot rather than dynamically changing with the source. For example, a meal copies its ingredients' nutrition values, and a plan keeps the meal version it was created with. Historical records retain the values that were used at the time. Editing or removing a planned item does not change existing food logs or workout records.
+Shared content is versioned. When a shared item is used in another item or plan, its relevant data is copied as a snapshot rather than dynamically changing with the source. For example, a meal copies its ingredients' nutrition values, and a plan keeps the meal version it was created with. Historical records retain the values that were used at the time. Editing or removing a planned item does not change existing food logs or workout records, except that moving a completed planned item to correct its date also updates the date of its associated record; recorded results and nutrition values remain unchanged.
 
 When a newer version of a planned item is available, the plan can indicate that it has changed and ask whether to use the new version. Updating is an explicit user choice. Archiving removes the shared item from the catalogue for new use, while existing copies in plans, routines and historical records continue to work. The exact scope of versioning and update prompts remain to be specified.
 
