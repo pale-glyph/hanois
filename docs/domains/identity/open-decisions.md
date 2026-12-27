@@ -4,7 +4,7 @@ Status: work checklist. Agreed product requirements are in the [specification](s
 
 ## V1 decisions and design
 
-- [ ] **Bootstrap email comparison:** define a conservative comparison policy for the configured email and verified provider email. Changing the bootstrap secret must not transfer the existing account.
+- [x] **Bootstrap email comparison:** compare the configured address and verified email case-insensitively without stripping dots or plus-tags. Changing the bootstrap secret must not transfer the existing account.
 - [ ] **Session storage and revocation:** agree Redis key and credential-verifier format, atomic idle refresh, expiry and user-wide revocation. Limits are already agreed: seven days idle and 30 days absolute.
 - [ ] **BFF security:** select cookie settings and a CSRF approach compatible with the Google callback; decide the OIDC library and server-side authentication-attempt store.
 - [ ] **Profile handling:** decide how missing provider claims behave. The agreed V1 profile has display name and email, refreshed at sign-in.
