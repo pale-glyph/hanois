@@ -11,7 +11,7 @@ Status: work checklist. Agreed product requirements are in the [specification](s
 - [x] **Profile handling:** retain existing display name or email when a later sign-in omits the corresponding claim.
 - [x] **Google Health connection:** the connection must use the same Google identity as sign-in; Health Data owns credentials and consent is separate.
 - [ ] **Connection identity verification:** define how verified identity is compared and how mismatches are handled.
-- [ ] **Identity events:** identify any real consumers before committing to events, payloads or an outbox flow.
+- [x] **Identity events:** no Identity integration events in V1.
 - [ ] **Finalize contracts and data model:** confirm proposed tables and indexes, exact session representation, error outcomes, concurrency semantics and domain actor context.
 - [ ] **Acceptance and verification:** turn the scenarios in [design proposals](design-proposals.md) into testable acceptance criteria and resolve dependencies on session storage and provider configuration.
 
