@@ -58,7 +58,7 @@ Users create named routines in advance, choosing their own exercises and setting
 
 Gym and equipment weight configuration and dedicated progression or deload buttons are out of scope. Users adjust reps and weight directly in the set rows.
 
-The timer's remaining behaviour is not yet defined. Workout creation and history need further scoping.
+Workout history lists past sessions with their date, routine and sets performed. The timer's remaining behaviour is not yet defined.
 
 ## Nutrition
 
@@ -69,7 +69,6 @@ The precise CSV format and import process, applicable licensing obligations, ing
 ## Open questions
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
-- What should workout history include?
 - Which Open Food Facts CSV export and fields will be imported, and what licensing obligations apply?
 - How should ingredient quantities, portions and nutrition totals work?
 - How should meal consumption be recorded, edited or deleted?
