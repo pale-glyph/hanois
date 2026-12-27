@@ -1,8 +1,8 @@
-# Candidate domain boundaries
+# Domain boundaries
 
-Status: proposal for discussion. Each accepted domain owns its PostgreSQL database; the boundaries below are not yet decisions.
+Status: the five domain boundaries are agreed. Each domain owns its PostgreSQL database. Detailed ownership and interactions remain to be designed.
 
-| Candidate domain | Responsibilities | Candidate owned data |
+| Domain | Responsibilities | Initial ownership |
 | --- | --- | --- |
 | Identity and access | Sign-in, users, roles and authorisation of shared-content changes. | Users, identity provider links, roles. |
 | Planning | Weekly templates and applied plans, daily timeline, planned activities and completion state. | Plan templates, weekly plans, planned item snapshots, completion state. |
@@ -20,10 +20,7 @@ Status: proposal for discussion. Each accepted domain owns its PostgreSQL databa
 
 ## Questions
 
-- Are these useful domain boundaries, or should any be split or combined?
 - Does Planning own the daily timeline as a persisted model, a composed view, or a mixture?
-- Should exercise and food catalogues remain within Workouts and Nutrition respectively?
-- Should Google Health integration and normalised health data belong to the same domain?
 - Where do dashboard composition and calorie-target calculations belong?
 
 See [architecture overview](overview.md) and [planning specification](../specification/planning.md).
