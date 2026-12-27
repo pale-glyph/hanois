@@ -15,7 +15,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 ## Data and synchronisation
 
 - Import available historical data, subject to API access and data availability.
-- Synchronise every 15 minutes and provide a manual **Sync now** action. If Google Health revises an existing reading, update the Hanois copy on the next successful sync.
+- Synchronise every 15 minutes and provide a manual **Sync now** action. If Google Health revises an existing reading, update the Hanois copy on the next successful sync. If a reading is deleted in Google Health, delete the corresponding Hanois copy when the deletion is synchronised.
 - Show the last successful sync time and display an error when a sync fails.
 - Synchronise available weight, body measurements, calorie burn, steps and activities. The project creator has proven access to weight and measurements in a proof of concept; precise coverage and historical availability for each type remain to be confirmed.
 - Show synced activities on the daily timeline. Related Hanois and Google Health activities should be grouped, with both sets of details available. A detected activity does not automatically complete planned cardio or sport; the user confirms completion.
@@ -32,7 +32,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 
 - Which API data types and sources supply the required measurements, total calorie burn, steps and activities? What historical coverage is available?
 - Does the API expose the user's step goal?
-- How should sync handle deletions, duplicate data, retries and delayed or missing readings?
+- How should sync detect deletions and handle duplicate data, retries and delayed or missing readings?
 - What should happen when access is revoked or a connection fails?
 - How should the app identify and group related activities, especially when matches are uncertain?
 - How is the seven-day burn average calculated with incomplete data, and what fallback values apply?
