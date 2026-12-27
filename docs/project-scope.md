@@ -68,15 +68,15 @@ These progression and deload amounts are provisional defaults and can be tuned l
 
 ## Nutrition
 
-Users can create meals composed of ingredients and mark a meal as eaten. Users can also log individual food items without creating a meal, specifying the amount consumed. Users can add or correct food and meal logs for previous days. A meal's nutrition comes from its ingredients. When marking a meal as eaten, users can choose the portion consumed without changing the saved meal; the logged nutrition reflects that portion. Historical meal logs retain their original nutrition values when the saved meal is edited later. Hanois will import publicly available nutrition datasets and let users define custom foods. Custom foods and meals are private to the user who created them for now. Initial nutrition figures are calories, protein, carbohydrates and fat, with room to add more later. A daily nutrition view shows totals for those figures alongside the individual foods and meals logged for the day. Users enter their own daily calorie and macronutrient targets and compare their daily totals against them. Automatic target recommendations are deferred.
+Users can create meals composed of ingredients and mark a meal as eaten. Users can also log individual food items without creating a meal, specifying the amount consumed. Users can add or correct food and meal logs for previous days. A meal's nutrition comes from its ingredients. When marking a meal as eaten, users can choose the portion consumed without changing the saved meal; the logged nutrition reflects that portion. Historical meal logs retain their original nutrition values when the saved meal is edited later. Hanois will import a known CSV dataset from [Open Food Facts](https://uk.openfoodfacts.org/) and let users define custom foods. Custom foods and meals are private to the user who created them for now. Initial nutrition figures are calories, protein, carbohydrates and fat, with room to add more later. A daily nutrition view shows totals for those figures alongside the individual foods and meals logged for the day. Users enter their own daily calorie and macronutrient targets and compare their daily totals against them. Automatic target recommendations are deferred.
 
-The datasets, licensing, ingredient quantities, nutrition calculation details and meal logging workflow remain to be defined.
+The precise CSV format and import process, applicable licensing obligations, ingredient quantities, nutrition calculation details and meal logging workflow remain to be defined.
 
 ## Open questions
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
 - What should workout creation, execution and history include, and how should weight, repetition and deload adjustments work?
-- Which public nutrition datasets and licences are suitable?
+- Which Open Food Facts CSV export and fields will be imported, and what licensing obligations apply?
 - How should ingredient quantities, portions and nutrition totals work?
 - How should meal consumption be recorded, edited or deleted?
 - How should users create and manage their custom foods?
