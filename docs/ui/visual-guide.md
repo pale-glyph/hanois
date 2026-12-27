@@ -38,6 +38,10 @@ Use semantic tokens in components rather than scattering literal colours. Pair s
 
 References: [Inter on Google Fonts](https://fonts.google.com/specimen/Inter), [Inter metadata](https://github.com/google/fonts/blob/main/ofl/inter/METADATA.pb), and [Inter description](https://github.com/google/fonts/blob/main/ofl/inter/DESCRIPTION.en_us.html).
 
+## Iconography
+
+Use Iconify with Material icons where available. Choose a consistent Material icon set and style across the application; avoid mixing visual weights or styles without a purpose. Icons support labels rather than replacing them for primary actions, and icon-only controls need accessible names. Confirm the exact icon set, delivery method and applicable licences during implementation.
+
 ## Layout, shape and motion
 
 - Start mobile-first: daily planning, logging and workouts must work comfortably one-handed on a phone. Expand into a wider desktop layout without hiding capabilities on mobile.
@@ -56,7 +60,7 @@ References: [Inter on Google Fonts](https://fonts.google.com/specimen/Inter), [I
 
 - Confirm the accent palette and overall visual character with a rendered prototype.
 - Confirm font selection and delivery: Google Fonts-hosted versus self-hosted font assets.
-- Choose icon library, exact mobile navigation and chart styling when those components are specified.
+- Choose the exact Material icon set and delivery method, mobile navigation and chart styling when those components are specified.
 - Test all semantic colour combinations, component states and contrast in actual rendering.
 
 See [UI specification](specification.md), [planning](../domains/planning/specification.md), [workouts](../domains/workouts/specification.md) and [nutrition](../domains/nutrition/specification.md).
