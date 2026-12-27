@@ -16,6 +16,12 @@ Health Connect is an on-device Android data store accessed through Android APIs.
 
 References: [Health Connect architecture](https://developer.android.com/health-and-fitness/health-connect/architecture), [Google Health API overview](https://developers.google.com/health/about), and [Google's integration guidance](https://developer.android.com/health-and-fitness/health-connect/migration/fit).
 
+## Authentication and data access
+
+Google will be the first authentication provider for signing in to Hanois. The authentication design should leave room for additional providers in future; no additional provider is committed for the first release.
+
+Signing in to Hanois and authorising access to Google Health data are distinct permissions and flows, even if both use a Google account. Users should be able to understand what health data access is requested and consent to it. The exact account linking, consent experience and self-hosted setup remain to be designed.
+
 ## First release
 
 The first release should support an end-to-end journey:
@@ -39,7 +45,8 @@ The exact data available from Health Connect, including historical data and spec
 ## Open questions
 
 - Does the Google Health API expose the required measurements and activity, including data originating in Health Connect and third-party scales?
-- What Google Cloud, OAuth verification, and self-hosted deployment requirements apply?
+- What Google Cloud, OAuth verification, and self-hosted deployment requirements apply to sign-in and health data access?
+- How should Hanois accounts, Google sign-in and Google Health data connections be linked, and what happens if access is revoked?
 - If coverage is incomplete, can an existing Android bridge or another source fill the gaps?
 - What permissions and platform restrictions apply, including access to historical data?
 - How should synchronisation handle offline periods, retries, updates and deletions?
