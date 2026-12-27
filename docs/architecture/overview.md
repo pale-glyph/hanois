@@ -16,9 +16,9 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 ## Persistence and messaging
 
-- PostgreSQL is the application database. Domain data ownership and the boundaries within the database remain to be designed.
+- One PostgreSQL server hosts a separate database for each domain. Each domain owns its database; the domains and their exact data boundaries remain to be designed.
 - NATS JetStream provides durable asynchronous messaging for work including Google Health synchronisation.
-- Use a transactional outbox when a database change must reliably trigger a message: persist the change and its outgoing message in the same PostgreSQL transaction, then publish asynchronously.
+- Use a transactional outbox when a database change must reliably trigger a message: persist the change and its outgoing message in the same transaction in the owning domain's database, then publish asynchronously. A single outbox transaction must not be assumed to span separate domain databases.
 - Design publishing and consumption to tolerate retries and duplicate delivery. Worker operations must be idempotent or otherwise protect against duplicate effects.
 - Exact stream and consumer configuration, ordering, retry, failure handling, and outbox dispatch remain to be specified.
 
@@ -46,7 +46,7 @@ The ownership of shared content, targets and measurements, as well as the relati
 ## Open design questions
 
 - Which bounded contexts and domain ownership boundaries best fit the workflows?
-- How should domain data ownership be enforced within PostgreSQL?
+- What data does each domain own, and how are access boundaries enforced across domain databases?
 - What are the application-to-worker contracts, scheduling, outbox dispatch, retry, ordering and idempotency requirements?
 - How are Google Health credentials and per-user sync jobs managed securely?
 - How will domains communicate in-process, and which interactions need durable asynchronous messaging?
