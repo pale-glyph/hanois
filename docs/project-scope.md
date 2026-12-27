@@ -20,7 +20,7 @@ The weekly plan's remaining completion behaviour remains an open question.
 
 ## Application approach
 
-Hanois will start as a web application with routine synchronisation. Developing a dedicated Android app is deferred for later consideration.
+Hanois will start as a web application with scheduled Google Health synchronisation every 15 minutes and a manual “Sync now” action. Developing a dedicated Android app is deferred for later consideration.
 
 Health Connect is an on-device Android data store accessed through Android APIs. A web application or server alone is not a direct Health Connect client. The Google Health API is the intended initial source for synchronised weight, body measurements and baseline calorie data. The project creator has already proven access to weight and measurements in a proof of concept. Exact data coverage, sync behaviour and access requirements still need to be established.
 
@@ -105,7 +105,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - Is any sharing between users needed, and if so how is it authorised?
 - If coverage is incomplete, can an existing Android bridge or another source fill the gaps?
 - What permissions and platform restrictions apply, including access to historical data?
-- How should synchronisation handle offline periods, retries, updates and deletions?
+- How should synchronisation report status and handle offline periods, retries, updates and deletions?
 - Which data sources, units and workout details should be supported initially?
 - What export format and level of detail will the first release support?
 - What are the application requirements for privacy, security and backups?
