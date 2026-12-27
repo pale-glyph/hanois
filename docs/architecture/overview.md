@@ -23,6 +23,10 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 - Design publishing and consumption to tolerate retries and duplicate delivery. Worker operations must be idempotent or otherwise protect against duplicate effects.
 - Exact stream and consumer configuration, ordering, retry, failure handling, and outbox dispatch remain to be specified.
 
+## Domain communication
+
+Domains communicate through direct interfaces for operations requiring an immediate response. Use NATS JetStream for asynchronous work that must survive process restarts. Durable messages triggered by a domain database change use that domain's transactional outbox. Individual contracts, error handling and delivery semantics remain to be designed.
+
 ## Architecture principles
 
 - Model domains around the product's language and responsibilities; establish boundaries before making service deployment decisions.
@@ -50,7 +54,7 @@ Their detailed ownership and interactions remain to be designed; see [domain bou
 - What data does each domain own, and how are access boundaries enforced across domain databases?
 - What are the application-to-worker contracts, scheduling, outbox dispatch, retry, ordering and idempotency requirements?
 - How are Google Health credentials and per-user sync jobs managed securely?
-- How will domains communicate in-process, which interactions need durable asynchronous messaging, and where is ephemeral Redis useful?
+- Which specific interactions need durable asynchronous messaging, and where else is ephemeral Redis useful?
 - What deployment units, operational observability and failure recovery does V1 require?
 - Which C# runtime and frontend/API interaction approach should be used?
 
