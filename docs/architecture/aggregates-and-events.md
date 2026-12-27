@@ -39,7 +39,7 @@ Proposed document envelope, independent of JSON storage layout:
 - Source ID and revision on copied content, plus a self-contained snapshot. Copies do not silently update with their source.
 - An optimistic-concurrency token for mutable documents where needed. A token prevents stale writes; it is not itself a retained revision history.
 
-Timeline documents are derived, not historical source versions. Their projection revision and source-item versions support safe event application; retention of historical Timeline documents is not implied. Exact PostgreSQL columns, JSON representation, retention cleanup and migration strategy remain open.
+Timeline documents are derived, not historical source versions. Their projection revision supports rebuild coordination; retention of historical Timeline documents is not implied. Exact PostgreSQL columns, JSON representation, retention cleanup and migration strategy remain open.
 
 ## Timeline integration contract
 
@@ -54,7 +54,7 @@ Each source publishes through its own transactional outbox. A versioned envelope
 
 Payloads are proposals; exact fields and privacy needs require review. Update events carry the current timeline-facing snapshot, while removal events carry the source item identity, version and affected date information.
 
-Timeline applies projection changes and source-version/removal metadata atomically in its own PostgreSQL transaction, then acknowledges the JetStream message. Source versions guard against duplicates and out-of-order updates, including stale updates after a removal. Grouping is derived and never confirms planned activity automatically.
+For V1, each relevant event triggers a rebuild of the affected user's timeline from current source-domain data. Timeline commits the rebuilt projection before acknowledging the JetStream message. Duplicate events may trigger additional rebuilds. Rebuild coordination and source consistency, including deletion races, remain to be designed. Grouping is derived and never confirms planned activity automatically.
 
 ## Open decisions
 
