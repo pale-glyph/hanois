@@ -16,6 +16,12 @@ The SolidJS client accesses application capabilities through a Backend for Front
 - There is no cross-domain database transaction. Where an operation spans domains, its contract must define retries, duplicate protection, partial failure and reconciliation rather than reporting a complete outcome prematurely.
 - Dates, time-zone semantics, pagination and exact versioning of contracts remain open.
 
+## Kubernetes service identity: option under consideration
+
+For Kubernetes-hosted workers, consider projected, short-lived ServiceAccount tokens with a Hanois-specific audience as an alternative to worker API keys. The API would validate the token (for example through Kubernetes TokenReview), check its audience, map the verified service account to Hanois permissions, and authorise each operation. Kubernetes RBAC permissions alone do not grant permissions in Hanois. Token rotation, TokenReview access and availability, local/non-Kubernetes development and whether API keys remain supported require decisions.
+
+Reference: [Kubernetes service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/).
+
 ## Main application API: identity and access
 
 | Operation | Result / constraint |
