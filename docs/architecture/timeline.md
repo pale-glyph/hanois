@@ -16,12 +16,12 @@ For V1, every relevant event triggers a rebuild of the affected user's timeline 
 
 Timeline consumes events from JetStream using a durable consumer and acknowledges an event after the corresponding rebuild is successfully committed. Failed rebuilds are retried. Duplicate events may cause additional rebuilds. Automatic activity grouping is part of the projection and never confirms a planned activity by itself.
 
-A delete event causes a fresh rebuild rather than an individual projection deletion. Concurrent rebuilds and reads from sources can still overlap: an older rebuild must not overwrite a newer one and make a deleted item reappear. The precise concurrency, source consistency and recovery protocol remains to be designed.
+A delete event causes a fresh rebuild rather than an individual projection deletion. Rebuilds acquire an atomic per-user lock before reading source data and hold it until the rebuilt projection is committed, preventing overlapping rebuilds for the same user's timeline. The lock must be released on failure or process loss. Events arriving during a rebuild must still cause a subsequent rebuild. The lock mechanism, source consistency and recovery protocol remain to be designed.
 
 ## Open decisions
 
 - What are the exact event types, timeline-facing fields and schemas for each event family?
-- How are rebuilds coordinated so an older rebuild cannot overwrite a newer result?
+- How is the atomic per-user rebuild lock acquired, released and recovered after worker failure?
 - What source read and catch-up protocol ensures a correct rebuild, including changes and deletions during a rebuild?
 - What date ranges and user data are rebuilt eagerly or on demand?
 - What matching and grouping rules apply to Google Health activities and Hanois records?
