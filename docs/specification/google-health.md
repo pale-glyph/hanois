@@ -11,6 +11,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 - Google is the first provider for signing in to Hanois.
 - The user must separately authorise access to Google Health data. The exact connection and consent flow remains to be designed.
 - Each user's Google Health connection and personal health data are isolated from other users.
+- If Google Health access is revoked, stop syncing and keep previously imported data for now.
 
 ## Data and synchronisation
 
@@ -33,7 +34,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 - Which API data types and sources supply the required measurements, total calorie burn, steps and activities? What historical coverage is available?
 - Does the API expose the user's step goal?
 - How should sync detect deletions and handle duplicate data, retries and delayed or missing readings?
-- What should happen when access is revoked or a connection fails?
+- How should revoked access or a failed connection be presented, and how can the user reconnect?
 - How should the app identify and group related activities, especially when matches are uncertain?
 - How is the seven-day burn average calculated with incomplete data, and what fallback values apply?
 - What Google Cloud and OAuth requirements apply to a self-hosted installation?
