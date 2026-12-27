@@ -66,11 +66,20 @@ Users need to configure their gym's available weights, since equipment differs b
 
 These progression and deload amounts are provisional defaults and can be tuned later. The timer's remaining behaviour is not yet defined. Workout creation and history need further scoping, including the persistence of adjustments.
 
+## Nutrition
+
+Users can create meals composed of ingredients and mark a meal as eaten. A meal's nutrition comes from its ingredients. Hanois will import publicly available nutrition datasets and let users define custom foods.
+
+The datasets, licensing, ingredient quantities, nutrition calculations and meal logging workflow remain to be defined.
+
 ## Open questions
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
 - What should workout creation, execution and history include, and how should weight, repetition and deload adjustments work?
-- Which nutrition features are essential to the first release?
+- Which public nutrition datasets and licences are suitable, and what nutrients should Hanois track?
+- How should ingredient quantities, portions and nutrition totals work?
+- How should meal consumption be recorded, edited or deleted, and should past logs reflect later changes to a meal?
+- How should custom foods be managed and made available to users?
 - How should Hanois handle workouts available from Google Health alongside first-party workouts?
 - What Google Cloud, OAuth verification, and self-hosted deployment requirements apply to sign-in and health data access?
 - How should Hanois accounts, Google sign-in and Google Health data connections be linked, and what happens if access is revoked?
