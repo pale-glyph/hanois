@@ -18,7 +18,7 @@ References: [Health Connect architecture](https://developer.android.com/health-a
 
 ## Users and data ownership
 
-A self-hosted Hanois installation supports multiple users. Each user has their own account and private health data; one user's data must not be accessible to another user by default. Account provisioning, administration and any optional sharing remain open questions.
+A self-hosted Hanois installation supports multiple users. Each user has their own account and private health data; one user's data must not be accessible to another user by default. The first user to register becomes the installation administrator. Additional users join by invitation, keeping registration private by default. The details of invitations, administration and any optional sharing remain open questions.
 
 ## Authentication and data access
 
@@ -51,7 +51,7 @@ The exact data available from Health Connect, including historical data and spec
 - Does the Google Health API expose the required measurements and activity, including data originating in Health Connect and third-party scales?
 - What Google Cloud, OAuth verification, and self-hosted deployment requirements apply to sign-in and health data access?
 - How should Hanois accounts, Google sign-in and Google Health data connections be linked, and what happens if access is revoked?
-- How are users invited or registered, and who administers the installation?
+- How are invitations issued, accepted, expired and revoked?
 - Is any sharing between users needed, and if so how is it authorised?
 - If coverage is incomplete, can an existing Android bridge or another source fill the gaps?
 - What permissions and platform restrictions apply, including access to historical data?
