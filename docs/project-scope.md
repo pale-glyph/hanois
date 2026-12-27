@@ -58,7 +58,7 @@ Manual entry of weight or other body metrics, shopping guides and gamification a
 
 ### Initial data and dashboard
 
-The dashboard combines nutrition, activity, measurements and workouts. Daily calorie information is the primary focus: show calories consumed against the user's target and calories burned synchronised from Google Health. The exact presentation and how burn relates to the intake target remain to be defined.
+The dashboard combines nutrition, activity, measurements and workouts. Daily calorie information is the primary focus: show calories consumed, calories burned synchronised from Google Health, and progress against a user-set calorie deficit target. How to present changing or incomplete burn data remains to be defined.
 
 
 - Weight.
@@ -79,7 +79,7 @@ Workout history lists past sessions with their date, routine and sets performed.
 
 ## Nutrition
 
-Users can create meals composed of ingredients and mark a meal as eaten. Users can also log individual food items without creating a meal, specifying the amount consumed. Users can add or correct food and meal logs for previous days. A meal's nutrition comes from its ingredients. When marking a meal as eaten, users can choose the portion consumed without changing the saved meal; the logged nutrition reflects that portion. Historical meal logs retain their original nutrition values when the saved meal is edited later. Hanois will import a known CSV dataset from [Open Food Facts](https://uk.openfoodfacts.org/) and let users define custom foods. Meals and custom foods are shared with all users of the installation. Initial nutrition figures are calories, protein, carbohydrates and fat, with room to add more later. A daily nutrition view shows totals for those figures alongside the individual foods and meals logged for the day. Users enter their own daily calorie and macronutrient targets and compare their daily totals against them. Automatic target recommendations are deferred.
+Users can create meals composed of ingredients and mark a meal as eaten. Users can also log individual food items without creating a meal, specifying the amount consumed. Users can add or correct food and meal logs for previous days. A meal's nutrition comes from its ingredients. When marking a meal as eaten, users can choose the portion consumed without changing the saved meal; the logged nutrition reflects that portion. Historical meal logs retain their original nutrition values when the saved meal is edited later. Hanois will import a known CSV dataset from [Open Food Facts](https://uk.openfoodfacts.org/) and let users define custom foods. Meals and custom foods are shared with all users of the installation. Initial nutrition figures are calories, protein, carbohydrates and fat, with room to add more later. A daily nutrition view shows totals for those figures alongside the individual foods and meals logged for the day. Users enter their own daily calorie deficit and macronutrient targets and compare their daily totals against them. Automatic target recommendations are deferred.
 
 The precise CSV format and import process, applicable licensing obligations, ingredient quantities, nutrition calculation details and meal logging workflow remain to be defined.
 
@@ -104,6 +104,6 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What are the application requirements for privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
 - How do plan edits affect daily-plan completion and existing logs?
-- Should calorie burn change the user's intake target or remaining allowance, and if so how?
+- How should progress toward the daily calorie deficit be presented when calorie burn data is incomplete or delayed?
 
 These questions are unresolved; this document does not prescribe an implementation or guarantee integration capabilities.
