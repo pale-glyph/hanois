@@ -68,7 +68,7 @@ These progression and deload amounts are provisional defaults and can be tuned l
 
 ## Nutrition
 
-Users can create meals composed of ingredients and mark a meal as eaten. A meal's nutrition comes from its ingredients. When marking a meal as eaten, users can choose the portion consumed without changing the saved meal; the logged nutrition reflects that portion. Historical meal logs retain their original nutrition values when the saved meal is edited later. Hanois will import publicly available nutrition datasets and let users define custom foods.
+Users can create meals composed of ingredients and mark a meal as eaten. A meal's nutrition comes from its ingredients. When marking a meal as eaten, users can choose the portion consumed without changing the saved meal; the logged nutrition reflects that portion. Historical meal logs retain their original nutrition values when the saved meal is edited later. Hanois will import publicly available nutrition datasets and let users define custom foods. Initial nutrition figures are calories, protein, carbohydrates and fat, with room to add more later.
 
 The datasets, licensing, ingredient quantities, nutrition calculation details and meal logging workflow remain to be defined.
 
@@ -76,7 +76,7 @@ The datasets, licensing, ingredient quantities, nutrition calculation details an
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
 - What should workout creation, execution and history include, and how should weight, repetition and deload adjustments work?
-- Which public nutrition datasets and licences are suitable, and what nutrients should Hanois track?
+- Which public nutrition datasets and licences are suitable?
 - How should ingredient quantities, portions and nutrition totals work?
 - How should meal consumption be recorded, edited or deleted?
 - How should custom foods be managed and made available to users?
