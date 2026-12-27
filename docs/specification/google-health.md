@@ -26,7 +26,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 
 - Show daily steps and progress toward a step goal. Verify whether the goal is available from Google Health; if not, the user can set one in Hanois.
 - Show calorie burn alongside logged calorie intake.
-- Estimate daily burn from the previous seven days' average to calculate an estimated intake target using the user's chosen deficit. Label the result as an estimate.
+- Estimate daily burn from the average of the previous seven completed days, excluding the current day, to calculate an estimated intake target using the user's chosen deficit. Label the result as an estimate.
 - When insufficient burn history is available, use a clearly labelled provisional sex-based fallback. The fallback values and transition to the seven-day average remain open.
 
 ## Open questions
