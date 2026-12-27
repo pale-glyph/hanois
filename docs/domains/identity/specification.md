@@ -13,6 +13,7 @@ Identity manages Hanois users, human sign-in, application sessions and roles. It
 - The V1 user profile contains display name and email, refreshed from Google at sign-in. Verified provider issuer and subject remain the account identity.
 - Users own their personal plans, templates, routines, sessions, food logs and health data. Shared food, meal and exercise definitions can be edited or archived by their creator or an administrator.
 - Signing in to Hanois does not itself authorise Google Health access; the user grants that separately.
+- User deletion and disablement interfaces are deferred from V1; future lifecycle and cross-domain effects remain to be designed.
 - Workloads use Kubernetes service-account identity rather than human sessions; API keys are out of scope.
 
 ## Proposed sign-in flow
@@ -50,6 +51,6 @@ Google Health connection remains an explicit separate action. A signed-in user c
 - What Redis key design, cookie settings and CSRF strategy should V1 use?
 - How are missing or changed Google profile claims handled, and how long is profile data retained after account removal?
 - How are future sign-in providers and account linking supported without unsafe implicit linking?
-- What do disablement, deletion, session revocation and ownership of shared content mean across domains?
+- For a future release, what do disablement, deletion, session revocation and shared-content ownership mean across domains?
 
 See [data model](data-model.md), [service contracts](service-contracts.md) and [workload authentication](../infrastructure/kubernetes-auth.md).
