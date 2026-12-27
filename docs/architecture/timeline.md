@@ -10,34 +10,19 @@ Timeline owns an event-driven PostgreSQL projection in its own domain database f
 
 Each contributing domain publishes timeline-relevant integration events using its own transactional outbox. Events carry an event ID, event type and schema version, source domain, source item ID, owning user ID, source item version, occurrence time, and the affected timeline date or dates. Update events contain the current timeline-facing snapshot; removal events identify the item to remove. Fields needed for display and grouping are defined per item type. Private health details are included only where needed for the projection.
 
-Timeline identifies entries by source domain and source item ID, scoped to the user. It applies updates idempotently and ignores older item versions. A date change removes the previous day's entry and updates the new day. Removal must retain enough version information to prevent an older event resurrecting an entry. Automatic grouping is a Timeline projection concern and does not itself confirm planned activity completion.
+## Rebuilding on events
 
-## Initial event families
+For V1, every relevant event triggers a rebuild of the affected user's timeline from current data in the owning domains. This includes deletion events. Timeline stores the resulting derived view in its PostgreSQL database; source domains remain authoritative. The scope of a rebuild (such as affected dates), source read contracts and presentation while rebuilding remain open.
 
-| Source domain | Timeline-relevant events |
-| --- | --- |
-| Planning | Planned item added, changed or removed. |
-| Workouts | Workout session started, updated or finished. |
-| Nutrition | Food or meal logged, corrected or removed. |
-| Health Data | Measurement or activity imported, changed or removed. |
+Timeline consumes events from JetStream using a durable consumer and acknowledges an event after the corresponding rebuild is successfully committed. Failed rebuilds are retried. Duplicate events may cause additional rebuilds. Automatic activity grouping is part of the projection and never confirms a planned activity by itself.
 
-Update events carry the timeline-facing snapshot, so Timeline need not call the source domain for every update. Exact event types, fields and schemas remain to be designed. Removal events identify the item and carry the version needed for safe processing.
-
-## Consumption and delivery
-
-Timeline consumes events from JetStream with a durable consumer. Apply the projection changes, item versions and any processed-event markers in a single PostgreSQL transaction. Acknowledge an event only after the transaction commits. Delivery may be repeated; a failure is retried according to the consumer policy. Event versions, per-item version checks and idempotent application protect against duplicates and out-of-order events. Retry limits, failure visibility and grouping rules remain to be specified.
-
-## Rebuilding the projection
-
-The PostgreSQL projection is durable, but source domains remain authoritative. Rebuild the projection from source-domain snapshots, not by assuming JetStream retains all events forever. Each source domain exposes a paginated way to enumerate its current timeline-relevant items for a user and date range, including source item versions. The scope and scheduling of rebuilds remain open; normal event consumption can continue.
-
-To avoid a snapshot racing with incoming changes, apply both snapshots and events with the same per-item version checks. A rebuild must not replace a whole day blindly: merge individual items, and account for deletions via versioned removal information or a replay/catch-up barrier. A specific rebuild protocol and source consistency guarantees must be chosen before implementation. If reconstruction is incomplete, do not present a partially rebuilt view as complete.
+A delete event causes a fresh rebuild rather than an individual projection deletion. Concurrent rebuilds and reads from sources can still overlap: an older rebuild must not overwrite a newer one and make a deleted item reappear. The precise concurrency, source consistency and recovery protocol remains to be designed.
 
 ## Open decisions
 
 - What are the exact event types, timeline-facing fields and schemas for each event family?
-- How are removal versions retained long enough to protect against delayed events and rebuild races?
-- What exact snapshot, catch-up and readiness protocol ensures a correct rebuild, including deleted items?
+- How are rebuilds coordinated so an older rebuild cannot overwrite a newer result?
+- What source read and catch-up protocol ensures a correct rebuild, including changes and deletions during a rebuild?
 - What date ranges and user data are rebuilt eagerly or on demand?
 - What matching and grouping rules apply to Google Health activities and Hanois records?
 - How are projection failures and exhausted retries surfaced? Alert delivery is outside V1 scope.
