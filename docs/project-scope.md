@@ -54,7 +54,7 @@ The exact available data, historical coverage and sync behaviour remain to be co
 
 ## Workouts
 
-Users create named routines in advance, choosing their own exercises and setting sets, repetitions and weights rather than relying on automatically selected exercises. Hanois provides a built-in exercise list and allows users to create their own exercises. Custom exercises are private to their creator. On a given day, they start and perform a workout session from a chosen routine. They can finish the session normally or save it as a partial session if they stop early; partial sessions are retained in workout history. During a workout, each exercise defaults to the sets, repetitions and weights in the saved routine. The workout screen also shows what the user did the last time they performed that exercise, like a workout logbook. The user can update today's values as they go. Session edits do not automatically update the saved routine; the user edits the routine separately when they want to change its targets. How partial sessions affect the last-performance display is not yet defined. Each row represents one set, with editable fields for repetitions and weight; users can add or remove set rows. Include a cooldown/rest timer that the user starts manually.
+Users create named routines in advance, choosing their own exercises and setting sets, repetitions and weights rather than relying on automatically selected exercises. Hanois provides a built-in exercise list and allows users to create their own exercises. Custom exercises are private to their creator. On a given day, they start and perform a workout session from a chosen routine. They can finish the session normally or save it as a partial session if they stop early; partial sessions are retained in workout history. During a workout, each exercise defaults to the sets, repetitions and weights in the saved routine. The workout screen also shows what the user did the last time they performed that exercise, like a workout logbook. The user can update today's values as they go. Session edits do not automatically update the saved routine; the user edits the routine separately when they want to change its targets. If the last performance was in a partial session, show the recorded sets and leave gaps for sets that were not performed. Each row represents one set, with editable fields for repetitions and weight; users can add or remove set rows. Include a cooldown/rest timer that the user starts manually.
 
 Gym and equipment weight configuration and dedicated progression or deload buttons are out of scope. Users adjust reps and weight directly in the set rows.
 
@@ -69,7 +69,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 ## Open questions
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
-- How should partial sessions affect the last-performance display, and what should workout history include?
+- What should workout history include?
 - Which Open Food Facts CSV export and fields will be imported, and what licensing obligations apply?
 - How should ingredient quantities, portions and nutrition totals work?
 - How should meal consumption be recorded, edited or deleted?
