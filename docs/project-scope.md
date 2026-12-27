@@ -58,7 +58,7 @@ Manual entry of weight or other body metrics, shopping guides and gamification a
 
 ### Initial data and dashboard
 
-The dashboard combines nutrition, activity, measurements and workouts. Daily calorie information is the primary focus: show calories consumed, calories burned synchronised from Google Health, and progress against a user-set calorie deficit target. How to present changing or incomplete burn data remains to be defined.
+The dashboard combines nutrition, activity, measurements and workouts. Daily calorie information is the primary focus: show calories consumed, calories burned synchronised from Google Health, and progress against a user-set calorie deficit target. Estimate daily calorie burn using the average from the previous seven days, and use this estimate with the deficit target to estimate daily intake. Show that it is an estimate. How to handle insufficient, missing or delayed burn data remains to be defined.
 
 
 - Weight.
@@ -104,6 +104,6 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What are the application requirements for privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
 - How do plan edits affect daily-plan completion and existing logs?
-- How should progress toward the daily calorie deficit be presented when calorie burn data is incomplete or delayed?
+- How should the seven-day calorie-burn estimate and deficit target work when historical or current burn data is insufficient, missing or delayed?
 
 These questions are unresolved; this document does not prescribe an implementation or guarantee integration capabilities.
