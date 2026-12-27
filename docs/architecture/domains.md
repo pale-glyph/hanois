@@ -4,7 +4,7 @@ Status: seven domain boundaries are identified. Domains with durable data own th
 
 | Domain | Responsibilities | Initial ownership |
 | --- | --- | --- |
-| Infrastructure | Internal infrastructure services, initially Kubernetes workload authentication. | Authentication service and its configuration; persistence needs are open. |
+| Infrastructure | Infrastructure capabilities, initially Kubernetes workload authentication. | Workload-authentication configuration and integration; persistence needs are open. |
 | Identity and access | Sign-in, users, roles and authorisation of shared-content changes. | Users, identity provider links, roles. |
 | Planning | Weekly templates and applied plans, daily timeline, planned activities and completion state. | Plan templates, weekly plans, planned item snapshots, completion state. |
 | Workouts | Exercise catalogue, routines, workout sessions, sets and rest settings. | Exercises and versions, routines and exercise snapshots, sessions and recorded sets. |
