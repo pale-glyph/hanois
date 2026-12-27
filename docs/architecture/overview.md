@@ -16,7 +16,7 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 ## Persistence and messaging
 
-- One PostgreSQL server hosts a separate database for each domain. Each domain owns its database; the domains and their exact data boundaries remain to be designed.
+- One PostgreSQL server hosts a separate database for each domain. Each domain owns its database; the exact data boundaries remain to be designed.
 - NATS JetStream provides durable asynchronous messaging for work including Google Health synchronisation.
 - Use a transactional outbox when a database change must reliably trigger a message: persist the change and its outgoing message in the same transaction in the owning domain's database, then publish asynchronously. A single outbox transaction must not be assumed to span separate domain databases.
 - Design publishing and consumption to tolerate retries and duplicate delivery. Worker operations must be idempotent or otherwise protect against duplicate effects.
@@ -31,9 +31,9 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 - Support independent scaling of the Google Health worker while preserving correctness under concurrent and repeated job processing.
 - Preserve user and data isolation, versioned copies, and agreed history behaviour across process boundaries.
 
-## Candidate domain boundaries
+## Domain boundaries
 
-These are starting points for discussion, not a final bounded-context model:
+The agreed domains are:
 
 - Identity and access.
 - Planning and daily timeline.
@@ -41,11 +41,11 @@ These are starting points for discussion, not a final bounded-context model:
 - Nutrition, food catalogue and meals.
 - Health data and Google Health integration.
 
-The ownership of shared content, targets and measurements, as well as the relationships between these candidates, remain open.
+Their detailed ownership and interactions remain to be designed; see [domain boundaries](domains.md).
 
 ## Open design questions
 
-- Which bounded contexts and domain ownership boundaries best fit the workflows?
+- What detailed ownership boundaries best fit the agreed domains?
 - What data does each domain own, and how are access boundaries enforced across domain databases?
 - What are the application-to-worker contracts, scheduling, outbox dispatch, retry, ordering and idempotency requirements?
 - How are Google Health credentials and per-user sync jobs managed securely?
