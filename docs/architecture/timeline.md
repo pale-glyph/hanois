@@ -12,6 +12,17 @@ Each contributing domain publishes timeline-relevant integration events using it
 
 Timeline identifies entries by source domain and source item ID, scoped to the user. It applies updates idempotently and ignores older item versions. A date change removes the previous day's entry and updates the new day. Removal must retain enough version information to prevent an older event resurrecting an entry. Automatic grouping is a Timeline projection concern and does not itself confirm planned activity completion.
 
+## Initial event families
+
+| Source domain | Timeline-relevant events |
+| --- | --- |
+| Planning | Planned item added, changed or removed. |
+| Workouts | Workout session started, updated or finished. |
+| Nutrition | Food or meal logged, corrected or removed. |
+| Health Data | Measurement or activity imported, changed or removed. |
+
+Update events carry the timeline-facing snapshot, so Timeline need not call the source domain for every update. Exact event types, fields and schemas remain to be designed. Removal events identify the item and carry the version needed for safe processing.
+
 ## Consumption and delivery
 
 Timeline consumes events from JetStream with a durable consumer. Apply the projection changes, item versions and any processed-event markers in a single PostgreSQL transaction. Acknowledge an event only after the transaction commits. Delivery may be repeated; a failure is retried according to the consumer policy. Event versions, per-item version checks and idempotent application protect against duplicates and out-of-order events. Retry limits, failure visibility and grouping rules remain to be specified.
@@ -24,7 +35,7 @@ To avoid a snapshot racing with incoming changes, apply both snapshots and event
 
 ## Open decisions
 
-- Which event types and timeline-facing fields does each domain publish?
+- What are the exact event types, timeline-facing fields and schemas for each event family?
 - How are removal versions retained long enough to protect against delayed events and rebuild races?
 - What exact snapshot, catch-up and readiness protocol ensures a correct rebuild, including deleted items?
 - What date ranges and user data are rebuilt eagerly or on demand?
