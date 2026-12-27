@@ -1,9 +1,10 @@
 # Domain boundaries
 
-Status: six domain boundaries are agreed. Each domain, including Timeline, owns its PostgreSQL database. Detailed ownership and interactions remain to be designed.
+Status: seven domain boundaries are identified. Domains with durable data own their PostgreSQL databases; Infrastructure's persistence needs remain to be established. Detailed ownership and interactions remain to be designed.
 
 | Domain | Responsibilities | Initial ownership |
 | --- | --- | --- |
+| Infrastructure | Internal infrastructure services, initially Kubernetes workload authentication. | Authentication service and its configuration; persistence needs are open. |
 | Identity and access | Sign-in, users, roles and authorisation of shared-content changes. | Users, identity provider links, roles. |
 | Planning | Weekly templates and applied plans, daily timeline, planned activities and completion state. | Plan templates, weekly plans, planned item snapshots, completion state. |
 | Workouts | Exercise catalogue, routines, workout sessions, sets and rest settings. | Exercises and versions, routines and exercise snapshots, sessions and recorded sets. |
