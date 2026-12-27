@@ -36,7 +36,7 @@ A self-hosted Hanois installation supports multiple users. Each user has their o
 
 ## Versions and copies
 
-Shared content is versioned. When a shared item is used in another item or plan, its relevant data is copied as a snapshot rather than dynamically changing with the source. For example, a meal copies its ingredients' nutrition values, and a plan keeps the meal version it was created with. Historical records retain the values that were used at the time.
+Shared content is versioned. When a shared item is used in another item or plan, its relevant data is copied as a snapshot rather than dynamically changing with the source. For example, a meal copies its ingredients' nutrition values, and a plan keeps the meal version it was created with. Historical records retain the values that were used at the time. Editing or removing a planned item does not change existing food logs or workout records.
 
 When a newer version of a planned item is available, the plan can indicate that it has changed and ask whether to use the new version. Updating is an explicit user choice. Archiving removes the shared item from the catalogue for new use, while existing copies in plans, routines and historical records continue to work. The exact scope of versioning and update prompts remain to be specified.
 
@@ -110,7 +110,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What export format and level of detail will the first release support?
 - What are the application requirements for privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
-- How do plan edits affect daily-plan completion and existing logs?
+- How do plan edits affect the displayed completion state of planned items?
 - What sex-based fallback figures should be used for insufficient burn history, when should the seven-day average replace them, and how should missing or delayed data be handled?
 
 These questions are unresolved; this document does not prescribe an implementation or guarantee integration capabilities.
