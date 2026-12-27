@@ -38,7 +38,7 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 
 - A user can start a workout session from a planned routine.
 - Finishing the session marks the planned workout complete, including when the user saves it as partial.
-- A partial session remains identified as partial in workout history.
+- A partial session remains identified as partial in workout history. Only checked sets are recorded as performed; unchecked sets are not recorded as performed even if they display default values.
 - Session results do not automatically change routine targets.
 - The user checks off sets as they complete them. Checking off a set records the reps and weight currently shown: the routine values if unchanged, or the user's edited values. An exercise is complete when all of its sets are complete.
 
@@ -51,7 +51,6 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 
 - How are a planned item and its completion displayed after the plan is edited or the linked log is corrected or removed?
 - What are the full fixed timebox options?
-- How should set and exercise completion be represented when a workout is saved as partial?
 - How should related Google Health and Hanois activities be matched and grouped, and how should uncertain matches be presented for user confirmation?
 - Which item types can be added using the ad hoc action, and what happens when adding one for a previous day?
 - How are confirmed measurement activities associated with synchronised measurements?
