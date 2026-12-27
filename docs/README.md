@@ -7,6 +7,8 @@
 
 ## Domains
 
+- [Infrastructure](domains/infrastructure/README.md)
+
 - [identity](domains/identity/README.md)
 - [planning](domains/planning/README.md)
 - [workouts](domains/workouts/README.md)
