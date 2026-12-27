@@ -32,7 +32,7 @@ Infrastructure hosting, Kubernetes deployment and ingress configuration are out 
 
 ## Users and data ownership
 
-A self-hosted Hanois installation supports multiple users. Each user has their own account and private health data; one user's data must not be accessible to another user by default. The first user to register becomes the installation administrator. Additional users join by invitation, keeping registration private by default. Shared exercises, meals and custom foods can be edited or archived by their creator or an administrator. The details of invitations and administration remain open questions.
+V1 is intended for a single user in practice, but the platform must support multiple users and keep each user's health data private from other users by default. The first user to register becomes the installation administrator. Invitations and additional-user onboarding are out of scope for V1. Shared exercises, meals and custom foods can be edited or archived by their creator or an administrator. Further administration details remain open.
 
 ## Versions and copies
 
@@ -59,7 +59,7 @@ People should be able to continue using their existing devices and apps while Ha
 
 ### Out of scope for the first release
 
-Manual entry of weight or other body metrics, shopping guides, gamification and data export are out of scope for the first release. First-party workout and nutrition functionality remains in scope, with the exact features to be defined.
+Manual entry of weight or other body metrics, shopping guides, gamification, data export and user invitations are out of scope for the first release. First-party workout and nutrition functionality remains in scope, with the exact features to be defined.
 
 ### Initial data and dashboard
 
@@ -100,7 +100,6 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - How should Hanois handle workouts available from Google Health alongside first-party workouts?
 - What Google Cloud, OAuth verification, and self-hosted deployment requirements apply to sign-in and health data access?
 - How should Hanois accounts, Google sign-in and Google Health data connections be linked, and what happens if access is revoked?
-- How are invitations issued, accepted, expired and revoked?
 - Is any sharing between users needed, and if so how is it authorised?
 - If coverage is incomplete, can an existing Android bridge or another source fill the gaps?
 - What permissions and platform restrictions apply, including access to historical data?
