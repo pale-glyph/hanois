@@ -57,12 +57,12 @@ Proposed keyed session record:
 
 | Field | Purpose |
 | --- | --- |
-| Session key | Opaque lookup identifier or derived verifier; the browser credential must not be stored or logged in plaintext. The exact key design remains open. |
+| Session key | Derived lookup key from an opaque browser credential; the raw credential is not stored or logged in plaintext. |
 | User ID | Stable Hanois user ID used to resolve the current account and role. |
 | Created and expiry times | Session lifecycle: absolute expiry is 30 days; inactivity expiry is seven days, whichever occurs first. |
 | Last-seen time | Used to enforce the seven-day inactivity timeout; update strategy remains open. |
 
-The browser receives an opaque session credential in a secure, HTTP-only cookie scoped to the Hanois site with an appropriate SameSite policy. State-changing browser requests are protected against CSRF. Sign-out removes or invalidates the Redis record. Expired sessions and sessions belonging to disabled accounts cannot authorize requests. Exact cookie and CSRF configuration, library selection and Redis expiry implementation remain open. Google Health access or refresh tokens and personal-health details do not belong in session state.
+The browser receives an opaque session credential in a secure, HTTP-only cookie scoped to the Hanois site with an appropriate SameSite policy. State-changing browser requests are protected against CSRF. Sign-out deletes the Redis record; concurrent refresh must not recreate it. Idle refresh must never extend the absolute 30-day limit. Expired sessions and sessions belonging to disabled accounts cannot authorize requests. Exact cookie and CSRF configuration, library selection and Redis expiry implementation remain open. Google Health access or refresh tokens and personal-health details do not belong in session state.
 
 ## Authentication attempt
 
