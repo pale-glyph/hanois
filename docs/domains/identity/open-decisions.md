@@ -9,7 +9,8 @@ Status: work checklist. Agreed product requirements are in the [specification](s
 - [ ] **Session implementation:** specify atomic refresh, exact Redis key/verifier format and user-wide revocation when needed for future account lifecycle features.
 - [ ] **BFF security:** select cookie settings and a CSRF approach compatible with the Google callback; decide the OIDC library and server-side authentication-attempt store.
 - [ ] **Profile handling:** decide how missing provider claims behave. The agreed V1 profile has display name and email, refreshed at sign-in.
-- [ ] **Google Health connection:** decide whether a user may authorise a different Google identity to the one used for sign-in. Health Data owns credentials; separate consent is already required.
+- [x] **Google Health connection:** the connection must use the same Google identity as sign-in; Health Data owns credentials and consent is separate.
+- [ ] **Connection identity verification:** define how verified identity is compared and how mismatches are handled.
 - [ ] **Identity events:** identify any real consumers before committing to events, payloads or an outbox flow.
 - [ ] **Finalize contracts and data model:** confirm proposed tables and indexes, exact session representation, error outcomes, concurrency semantics and domain actor context.
 - [ ] **Acceptance and verification:** turn the scenarios in [design proposals](design-proposals.md) into testable acceptance criteria and resolve dependencies on session storage and provider configuration.
