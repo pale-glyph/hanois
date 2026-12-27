@@ -27,4 +27,4 @@ A delete event causes a fresh rebuild rather than an individual projection delet
 - What matching and grouping rules apply to Google Health activities and Hanois records?
 - How are projection failures and exhausted retries surfaced? Alert delivery is outside V1 scope.
 
-See [domain boundaries](domains.md) and [architecture overview](overview.md).
+See [domain boundaries](../../architecture/domains.md) and [architecture overview](../../architecture/overview.md).

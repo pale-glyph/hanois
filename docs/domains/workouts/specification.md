@@ -35,4 +35,4 @@ Gym equipment configuration, timed sets and dedicated progression or deload butt
 - How should the app present local and server versions when resolving a workout conflict?
 - How should session times be compared to Google Health activities when reconciling them?
 
-See [project scope](../project-scope.md) and [planning](planning.md).
+See [project scope](../../project-scope.md) and [planning](../planning/specification.md).

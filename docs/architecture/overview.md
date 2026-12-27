@@ -65,4 +65,4 @@ Their detailed ownership and interactions remain to be designed; see [domain bou
 - What deployment units, operational observability and failure recovery does V1 require?
 - Which C# runtime and frontend/API interaction approach should be used?
 
-See [project scope](../project-scope.md) and the [planning](../specification/planning.md), [workouts](../specification/workouts.md), [nutrition](../specification/nutrition.md) and [Google Health](../specification/google-health.md) specifications.
+See [project scope](../project-scope.md) and the [planning](../domains/planning/specification.md), [workouts](../domains/workouts/specification.md), [nutrition](../domains/nutrition/specification.md) and [Google Health](../domains/health-data/specification.md) specifications.

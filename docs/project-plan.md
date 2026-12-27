@@ -84,4 +84,4 @@ Shopping guides, gamification, data export, invitations and additional-user onbo
 
 - Milestones are capability groupings, not a mandate to delay foundational design until a later stage. Shared contracts and security needed by an earlier slice belong in that slice.
 - Google Health API coverage, OAuth access and Open Food Facts import/licensing details remain to be verified.
-- See [project scope](project-scope.md), [specifications](specification/) and [architecture](architecture/) for details and open questions.
+- See [project scope](project-scope.md), [specifications](domains/) and [architecture](architecture) for details and open questions.

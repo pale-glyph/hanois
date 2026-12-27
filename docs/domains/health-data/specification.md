@@ -39,4 +39,4 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 - What sex-based fallback values apply when no usable burn history is available, and how is a day's data determined to be usable?
 - What Google Cloud and OAuth requirements apply to a self-hosted installation?
 
-See [project scope](../project-scope.md), [planning](planning.md) and [nutrition](nutrition.md).
+See [project scope](../../project-scope.md), [planning](../planning/specification.md) and [nutrition](../nutrition/specification.md).

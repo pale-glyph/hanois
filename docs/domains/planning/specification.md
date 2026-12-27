@@ -58,4 +58,4 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 
 ## Related scope
 
-See [project scope](../project-scope.md) for the overall V1 boundary, workout details, nutrition, sharing and Google Health integration.
+See [project scope](../../project-scope.md) for the overall V1 boundary, workout details, nutrition, sharing and Google Health integration.
