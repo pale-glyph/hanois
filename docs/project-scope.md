@@ -62,7 +62,7 @@ Users plan and create named workouts in advance, choosing their own exercises an
 
 During a workout, default each exercise's sets, repetitions and weights to the user's most recent performance of that exercise, and allow the user to override the numbers performed. This default is based on the exercise, including when it appears in another workout. When an exercise has no previous performance, use the values entered while planning as the starting point; the user can edit them during the session. Each row represents one set, with editable fields for repetitions and weight; users can add or remove set rows. Include a cooldown/rest timer that the user starts manually.
 
-Users need to configure their gym's available weights, since equipment differs between gyms. A weight bump uses the next configured weight step; how equipment and exercises map to available steps remains to be defined.
+Users configure their gym's available weights separately for different equipment, since weight sequences differ between equipment and gyms. A weight bump uses the next configured weight step for the relevant equipment; how exercises map to equipment remains to be defined.
 
 These progression and deload amounts are provisional defaults and can be tuned later. The timer's remaining behaviour is not yet defined. Workout creation and history need further scoping, including the persistence of adjustments.
 
