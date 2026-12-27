@@ -19,7 +19,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 - Synchronise every 15 minutes and provide a manual **Sync now** action. If Google Health revises an existing reading, update the Hanois copy on the next successful sync. If a reading is deleted in Google Health, delete the corresponding Hanois copy when the deletion is synchronised.
 - Show the last successful sync time and display an error when a sync fails. Continue showing the last successfully synced data until it can be refreshed.
 - Synchronise available weight, body measurements, calorie burn, steps and activities. The project creator has proven access to weight and measurements in a proof of concept; precise coverage and historical availability for each type remain to be confirmed.
-- Show synced activities on the daily timeline. Related Hanois and Google Health activities should be grouped, with both sets of details available. A detected activity does not automatically complete planned cardio or sport; the user confirms completion.
+- Show synced activities on the daily timeline. Automatically group related Hanois and Google Health activities, with both sets of details available. A detected activity does not automatically complete planned cardio or sport; the user confirms completion.
 - A synced measurement does not automatically complete a planned measurement activity; the user confirms completion.
 
 ## Dashboard and targets
@@ -35,7 +35,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 - Does the API expose the user's step goal?
 - How should sync detect deletions and handle duplicate data, retries and delayed or missing readings?
 - How should temporary connection failures be distinguished from revoked or expired access?
-- How should the app identify and group related activities, especially when matches are uncertain?
+- What matching rules should determine automatic activity grouping, and how should uncertain matches be handled?
 - How is the seven-day burn average calculated with incomplete data, and what fallback values apply?
 - What Google Cloud and OAuth requirements apply to a self-hosted installation?
 
