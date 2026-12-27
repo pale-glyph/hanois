@@ -18,6 +18,7 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 - One PostgreSQL server hosts a separate database for each domain. Each domain owns its database; the exact data boundaries remain to be designed.
 - NATS JetStream provides durable asynchronous messaging for work including Google Health synchronisation.
+- Redis is available as ephemeral infrastructure. Its uses remain to be designed; it must not be the sole durable store for authoritative application data.
 - Use a transactional outbox when a database change must reliably trigger a message: persist the change and its outgoing message in the same transaction in the owning domain's database, then publish asynchronously. A single outbox transaction must not be assumed to span separate domain databases.
 - Design publishing and consumption to tolerate retries and duplicate delivery. Worker operations must be idempotent or otherwise protect against duplicate effects.
 - Exact stream and consumer configuration, ordering, retry, failure handling, and outbox dispatch remain to be specified.
@@ -49,7 +50,7 @@ Their detailed ownership and interactions remain to be designed; see [domain bou
 - What data does each domain own, and how are access boundaries enforced across domain databases?
 - What are the application-to-worker contracts, scheduling, outbox dispatch, retry, ordering and idempotency requirements?
 - How are Google Health credentials and per-user sync jobs managed securely?
-- How will domains communicate in-process, and which interactions need durable asynchronous messaging?
+- How will domains communicate in-process, which interactions need durable asynchronous messaging, and where is ephemeral Redis useful?
 - What deployment units, operational observability and failure recovery does V1 require?
 - Which C# runtime and frontend/API interaction approach should be used?
 
