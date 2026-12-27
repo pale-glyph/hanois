@@ -13,7 +13,7 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 - **Frontend:** SolidJS application for the Hanois user experience.
 - **Application:** C# process exposing application capabilities to the frontend. Its internal domain boundaries and deployment shape remain to be designed.
 - **Sync scheduler:** a Kubernetes CronJob calls an API to queue Google Health sync jobs on the agreed 15-minute schedule.
-- **Google Health worker:** separate, queue-driven process responsible for Google Health integration work. Multiple worker instances can run in parallel. Jobs are delivered through NATS JetStream. Each user can have at most one pending or running sync job; scheduled and manual duplicate requests are coalesced. If a worker fails during a sync, discard the failed attempt and requeue the user's job for retry. The enforcement, failure detection and retry limits remain to be designed.
+- **Google Health worker:** separate, queue-driven process responsible for Google Health integration work. Multiple worker instances can run in parallel. Jobs are delivered through NATS JetStream. Each user can have at most one pending or running sync job; scheduled and manual duplicate requests are coalesced. If a worker fails during a sync, discard the failed attempt and requeue the user's job for retry, up to a maximum retry count. When retries are exhausted, raise an issue; alert delivery is out of scope. The retry count, issue representation, enforcement and failure detection remain to be designed.
 
 ## Persistence and messaging
 
@@ -54,7 +54,8 @@ Their detailed ownership and interactions remain to be designed; see [domain bou
 - What detailed ownership boundaries best fit the agreed domains?
 - What data does each domain own, and how are access boundaries enforced across domain databases?
 - What are the sync API and application-to-worker contracts, outbox dispatch, retry, ordering and idempotency requirements?
-- How is per-user sync uniqueness enforced across queued, running and retried jobs, and how are worker failure, requeueing and retry limits handled?
+- How is per-user sync uniqueness enforced across queued, running and retried jobs, and how are worker failure and requeueing handled?
+- What is the maximum retry count, and how is an exhausted-retry issue represented?
 - How are Google Health credentials and per-user sync jobs managed securely?
 - Which specific interactions need durable asynchronous messaging, and where else is ephemeral Redis useful?
 - What deployment units, operational observability and failure recovery does V1 require?
