@@ -62,7 +62,7 @@ Proposed keyed session record:
 | Created and expiry times | Session lifecycle: absolute expiry is 30 days; inactivity expiry is seven days, whichever occurs first. |
 | Last-seen time | Used to enforce the seven-day inactivity timeout; update strategy remains open. |
 
-The browser receives an opaque session credential in a secure, HTTP-only cookie with an appropriate SameSite policy. Sign-out removes or invalidates the Redis record. Expired sessions and sessions belonging to disabled accounts cannot authorize requests. Cookie settings, CSRF protections and exact Redis expiry implementation remain open. Google Health access or refresh tokens and personal-health details do not belong in session state.
+The browser receives an opaque session credential in a secure, HTTP-only cookie scoped to the Hanois site with an appropriate SameSite policy. State-changing browser requests are protected against CSRF. Sign-out removes or invalidates the Redis record. Expired sessions and sessions belonging to disabled accounts cannot authorize requests. Exact cookie and CSRF configuration, library selection and Redis expiry implementation remain open. Google Health access or refresh tokens and personal-health details do not belong in session state.
 
 ## Authentication attempt
 
