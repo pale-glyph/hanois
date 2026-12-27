@@ -59,10 +59,10 @@ Proposed keyed session record:
 | --- | --- |
 | Session key | Opaque lookup identifier or derived verifier; the browser credential must not be stored or logged in plaintext. The exact key design remains open. |
 | User ID | Stable Hanois user ID used to resolve the current account and role. |
-| Created and expiry times | Session lifecycle and Redis expiry. |
-| Last-seen time | Optional idle-timeout support; update strategy remains open. |
+| Created and expiry times | Session lifecycle: absolute expiry is 30 days; inactivity expiry is seven days, whichever occurs first. |
+| Last-seen time | Used to enforce the seven-day inactivity timeout; update strategy remains open. |
 
-The browser receives an opaque session credential in a secure, HTTP-only cookie with an appropriate SameSite policy. Sign-out removes or invalidates the Redis record. Expired sessions and sessions belonging to disabled accounts cannot authorize requests. Cookie settings, CSRF protections, session duration and idle expiry remain open. Google Health access or refresh tokens and personal-health details do not belong in session state.
+The browser receives an opaque session credential in a secure, HTTP-only cookie with an appropriate SameSite policy. Sign-out removes or invalidates the Redis record. Expired sessions and sessions belonging to disabled accounts cannot authorize requests. Cookie settings, CSRF protections and exact Redis expiry implementation remain open. Google Health access or refresh tokens and personal-health details do not belong in session state.
 
 ## Authentication attempt
 
@@ -95,7 +95,7 @@ Bootstrap must be atomic: concurrent first sign-ins cannot create multiple initi
 
 - What is the exact operator recovery procedure and email comparison policy?
 - What are the explicit account lifecycle and deletion policies, and how are other domains notified?
-- What Redis session key design, durations, expiry, cookie and CSRF controls apply?
+- What Redis session key design, expiry implementation, cookie and CSRF controls apply?
 - Which user profile attributes are needed and how are they updated and retained?
 - Can one user link multiple identities or unlink the last identity, and how are additional providers introduced?
 - How are signing-in identities and Health Data provider connections associated without implicit access?
