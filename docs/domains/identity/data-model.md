@@ -4,7 +4,7 @@ Status: detailed proposal for review. Names, PostgreSQL types and lifecycle choi
 
 ## Scope and boundaries
 
-Identity owns Hanois user accounts, external sign-in identity links, application roles and BFF session state. Google Health data access, provider refresh credentials and sync state belong to Health Data. Kubernetes service-account validation and operator-provisioned workload permission mappings are Infrastructure concerns. Domain content ownership is represented by a Hanois user ID and enforced by the owning domain using the actor's verified identity and role.
+Identity owns Hanois user accounts, external sign-in identity links and application roles in PostgreSQL, and BFF session state in ephemeral Redis. Google Health data access, provider refresh credentials and sync state belong to Health Data. Kubernetes service-account validation and operator-provisioned workload permission mappings are Infrastructure concerns. Domain content ownership is represented by a Hanois user ID and enforced by the owning domain using the actor's verified identity and role.
 
 ## Relationship overview
 
@@ -51,19 +51,18 @@ Unique constraint on `(issuer, subject)` prevents one provider identity linking 
 
 ## BFF session
 
-Proposed table: `sessions`, if durable PostgreSQL-backed sessions are selected; storage mechanism remains open.
+BFF sessions are stored in Redis as keyed records, not in PostgreSQL. Redis is ephemeral: losing session data signs affected users out and does not delete their user accounts or Health Data connections.
 
-| Field | Proposed type | Constraints and purpose |
-| --- | --- | --- |
-| `id` | UUID | Internal session identifier. |
-| `user_id` | UUID | Required foreign key to Identity's `users` table. |
-| `credential_hash` | binary or text | Unique lookup verifier for the opaque browser session credential; do not persist the raw credential. |
-| `created_at` | timestamp with time zone | Session issuance. |
-| `expires_at` | timestamp with time zone | Absolute expiry. |
-| `last_seen_at` | nullable timestamp with time zone | Optional idle-timeout support; retention/write frequency open. |
-| `revoked_at` | nullable timestamp with time zone | Revocation marker if retaining revoked rows; deletion is an alternative. |
+Proposed keyed session record:
 
-The browser receives only an opaque session credential in a secure, HTTP-only cookie with an appropriate SameSite policy; session records are invalid after expiration, revocation or user disablement. Cookie settings, CSRF protections, session duration, idle expiry and logout propagation remain design decisions. Browser cookies must not carry Google Health access or refresh tokens. No personal-health details belong in session state.
+| Field | Purpose |
+| --- | --- |
+| Session key | Opaque lookup identifier or derived verifier; the browser credential must not be stored or logged in plaintext. The exact key design remains open. |
+| User ID | Stable Hanois user ID used to resolve the current account and role. |
+| Created and expiry times | Session lifecycle and Redis expiry. |
+| Last-seen time | Optional idle-timeout support; update strategy remains open. |
+
+The browser receives an opaque session credential in a secure, HTTP-only cookie with an appropriate SameSite policy. Sign-out removes or invalidates the Redis record. Expired sessions and sessions belonging to disabled accounts cannot authorize requests. Cookie settings, CSRF protections, session duration and idle expiry remain open. Google Health access or refresh tokens and personal-health details do not belong in session state.
 
 ## Authentication attempt
 
@@ -80,23 +79,23 @@ Proposed short-lived server-side record or equivalent protected flow state; its 
 
 1. The user begins Google sign-in through the BFF.
 2. The callback is validated through the selected OIDC implementation; only verified issuer and subject identify the provider account.
-3. Identity resolves the existing link, or creates the initial user and link under the configured bootstrap policy.
+3. Identity resolves the existing link, or creates the initial administrator and link only when the provider's verified email matches the initial administrator email supplied as a Kubernetes Secret to the pod.
 4. An active user receives an application session. Google Health authorisation is a separate flow and does not follow automatically from sign-in.
 
-Bootstrap must be atomic: concurrent first sign-ins cannot create multiple initial administrators. **Open security decision:** how to authorize the initial provider identity before assigning administrator and how unknown identities are rejected after bootstrap. Do not deploy a public first-visitor-wins flow as an assumed solution.
+Bootstrap must be atomic: concurrent first sign-ins cannot create multiple initial administrators. Only a validated provider identity with a verified email matching the injected bootstrap email can create the first administrator. Unknown identities after bootstrap are rejected until onboarding is defined. Email matching and recovery semantics remain to be specified; never log the secret.
 
 ## Indexes and integrity to consider
 
 - Unique `external_identities(issuer, subject)`; index `external_identities(user_id)`.
-- Unique session credential verifier; index sessions by user and expiry for revocation and cleanup.
+- Define Redis key naming, expiry, session invalidation and user-wide revocation strategy.
 - Enforce user role/status values and required foreign keys within Identity's database.
 - Ensure bootstrap checks and creation are protected by a database transaction and appropriate concurrency controls.
 
 ## Open decisions
 
-- How is the initial administrator identity securely pre-authorized and recovered?
+- How are bootstrap email matching, secret rotation and administrator recovery handled?
 - What are the explicit account lifecycle and deletion policies, and how are other domains notified?
-- Which session store, durations, expiry, cookie and CSRF controls apply?
+- What Redis session key design, durations, expiry, cookie and CSRF controls apply?
 - Which user profile attributes are needed and how are they updated and retained?
 - Can one user link multiple identities or unlink the last identity, and how are additional providers introduced?
 - How are signing-in identities and Health Data provider connections associated without implicit access?
