@@ -54,7 +54,7 @@ The exact available data, historical coverage and sync behaviour remain to be co
 
 ## Workouts
 
-Users plan and create named workouts in advance, choosing their own exercises and setting initial sets, repetitions and weights rather than relying on automatically selected exercises. Hanois provides a built-in exercise list and allows users to create their own exercises. Custom exercises are private to their creator. On a given day, they start and perform a session of a chosen workout. They can finish the session normally or save it as a partial session if they stop early; partial sessions are retained in workout history. During a workout, default each exercise's sets, repetitions and weights to the user's most recent performance of that exercise, and allow the user to override the numbers performed. This default is based on the exercise, including when it appears in another workout. When an exercise has no previous performance, use the values entered while planning as the starting point; the user can edit them during the session. Each row represents one set, with editable fields for repetitions and weight; users can add or remove set rows. Include a cooldown/rest timer that the user starts manually.
+Users create named routines in advance, choosing their own exercises and setting sets, repetitions and weights rather than relying on automatically selected exercises. Hanois provides a built-in exercise list and allows users to create their own exercises. Custom exercises are private to their creator. On a given day, they start and perform a workout session from a chosen routine. They can finish the session normally or save it as a partial session if they stop early; partial sessions are retained in workout history. During a workout, each exercise defaults to the sets, repetitions and weights in the saved routine. The user can update these values as they go. Whether session edits also update the saved routine is not yet defined. Each row represents one set, with editable fields for repetitions and weight; users can add or remove set rows. Include a cooldown/rest timer that the user starts manually.
 
 Gym and equipment weight configuration and dedicated progression or deload buttons are out of scope. Users adjust reps and weight directly in the set rows.
 
@@ -69,7 +69,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 ## Open questions
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
-- What should workout creation, execution and history include?
+- How should session edits affect the saved routine, and what should workout history include?
 - Which Open Food Facts CSV export and fields will be imported, and what licensing obligations apply?
 - How should ingredient quantities, portions and nutrition totals work?
 - How should meal consumption be recorded, edited or deleted?
