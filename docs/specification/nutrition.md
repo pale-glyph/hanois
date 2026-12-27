@@ -16,12 +16,11 @@ Status: working draft.
 - Logging a planned meal adds it to the daily nutrition totals. Users can log something else without changing the plan.
 - A historical log retains the nutrition values recorded at the time, even if the source meal or food later changes.
 - The daily view shows consumed calories, protein, carbohydrates and fat, alongside logged foods and meals.
-- Users set a calorie deficit target and target macro composition as percentages. Hanois estimates daily burn from the previous seven days of Google Health data and uses that estimate with the deficit target to estimate intake.
+- Users set a calorie deficit target and target macro composition as percentages. Calculate actual composition from each macro's share of the calories contributed by protein, carbohydrate and fat, and compare it with the target composition. Hanois estimates daily burn from the previous seven days of Google Health data and uses that estimate with the deficit target to estimate intake.
 
 ## Open questions
 
 - How should users without permission request completion of an incomplete shared food?
-- How are macro percentages calculated and compared with targets?
 - How are incomplete, missing or delayed calorie-burn data handled?
 
 See [project scope](../project-scope.md) and [planning](planning.md) for related decisions.
