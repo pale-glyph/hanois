@@ -12,7 +12,7 @@ Each contributing domain publishes timeline-relevant integration events using it
 
 ## Rebuilding on events
 
-For V1, every relevant event triggers a rebuild of the affected user's timeline from current data in the owning domains. This includes deletion events. Timeline stores the resulting derived view in its PostgreSQL database; source domains remain authoritative. The scope of a rebuild (such as affected dates), source read contracts and presentation while rebuilding remain open.
+For V1, every relevant event triggers a rebuild of the affected user's timeline from current data in the owning domains. This includes deletion events. Timeline stores the resulting derived view in its PostgreSQL database; source domains remain authoritative. Each contributing domain exposes a timeline source interface to return its relevant items for a user and date range. Timeline uses these interfaces rather than directly reading other domains' databases; calls may be in-process initially and the contracts should allow domains to move to separate services later. The scope of a rebuild (such as affected dates), consistency guarantees and presentation while rebuilding remain open.
 
 Timeline consumes events from JetStream using a durable consumer and acknowledges an event after the corresponding rebuild is successfully committed. Failed rebuilds are retried. Duplicate events may cause additional rebuilds. Automatic activity grouping is part of the projection and never confirms a planned activity by itself.
 
@@ -22,7 +22,7 @@ A delete event causes a fresh rebuild rather than an individual projection delet
 
 - What are the exact event types, timeline-facing fields and schemas for each event family?
 - How is the atomic per-user PostgreSQL lock represented and enforced, including its 30-second timeout, maximum runtime and stale-worker fencing?
-- What source read and catch-up protocol ensures a correct rebuild, including changes and deletions during a rebuild?
+- What consistency and catch-up protocol for timeline source reads ensures a correct rebuild, including changes and deletions during a rebuild?
 - What date ranges and user data are rebuilt eagerly or on demand?
 - What matching and grouping rules apply to Google Health activities and Hanois records?
 - How are projection failures and exhausted retries surfaced? Alert delivery is outside V1 scope.
