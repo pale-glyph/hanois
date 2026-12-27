@@ -34,12 +34,12 @@ Proposed document envelope, independent of JSON storage layout:
 
 - Stable document ID and owning user or installation scope.
 - Document type and schema version, identifying how to interpret its structure.
-- Content revision for versioned definitions; immutable historical revisions remain available to copies and update checks.
+- Content revision for versioned definitions. Retain the current revision and retain non-current revisions for 90 days; copies remain self-contained after an older source revision expires.
 - Created/updated timestamps and, where appropriate, creator and archive state.
 - Source ID and revision on copied content, plus a self-contained snapshot. Copies do not silently update with their source.
 - An optimistic-concurrency token for mutable documents where needed. A token prevents stale writes; it is not itself a retained revision history.
 
-Timeline documents are derived, not historical source versions. Their projection revision and source-item versions support safe event application; retention of historical Timeline documents is not implied. Exact PostgreSQL columns, JSON representation, revision retention and migration strategy remain open.
+Timeline documents are derived, not historical source versions. Their projection revision and source-item versions support safe event application; retention of historical Timeline documents is not implied. Exact PostgreSQL columns, JSON representation, retention cleanup and migration strategy remain open.
 
 ## Timeline integration contract
 
@@ -59,7 +59,7 @@ Timeline applies projection changes and source-version/removal metadata atomical
 ## Open decisions
 
 - Are the proposed aggregate boundaries and document envelopes right for V1?
-- How are historical content revisions retained and pruned, including archived shared items?
+- How are non-current revisions pruned after 90 days, including for archived shared items?
 - How do Timeline bootstrap and rebuild safely while events continue and removals occur?
 - What are the exact event schemas, stable source-item version semantics and retention policies?
 - How are plan completion and associated cross-domain records reconciled on partial failures?
