@@ -63,7 +63,7 @@ Manual entry of weight or other body metrics, shopping guides, gamification, dat
 
 ### Initial data and dashboard
 
-The dashboard combines nutrition, activity, measurements and workouts. Daily calorie information is the primary focus: show calories consumed, calories burned synchronised from Google Health, and progress against a user-set calorie deficit target. Estimate daily calorie burn using the average from the previous seven days, and use this estimate with the deficit target to estimate daily intake. Show that it is an estimate. When there is not enough burn history, use a provisional fallback estimate based on the user's provided sex and clearly identify it as a rough estimate. The values, transition to the seven-day average, and handling of missing or delayed data remain to be defined.
+The dashboard combines nutrition, activity, measurements and workouts. Daily calorie information is the primary focus: show calories consumed, calories burned synchronised from Google Health, and progress against a user-set calorie deficit target. Estimate daily calorie burn using the average from the previous seven days, and use this estimate with the deficit target to estimate daily intake. Show that it is an estimate. Average available burn data from the previous seven completed days, excluding days without data. If none is available, use a clearly labelled provisional fallback based on the user's provided sex. The fallback values and handling of delayed data remain to be defined.
 
 
 - Weight.
@@ -108,6 +108,6 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What are the application requirements for privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
 - How do plan edits affect the displayed completion state of planned items?
-- What sex-based fallback figures should be used for insufficient burn history, when should the seven-day average replace them, and how should missing or delayed data be handled?
+- What sex-based fallback figures should be used when no burn history is available, and how should delayed data be handled?
 
 These questions are unresolved; this document does not prescribe an implementation or guarantee integration capabilities.
