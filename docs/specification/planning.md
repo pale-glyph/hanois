@@ -40,7 +40,7 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 - Finishing the session marks the planned workout complete, including when the user saves it as partial.
 - A partial session remains identified as partial in workout history.
 - Session results do not automatically change routine targets.
-- The user checks off sets as they complete them. An exercise is complete when all of its sets are complete.
+- The user checks off sets as they complete them. Checking off a set records the reps and weight currently shown: the routine values if unchanged, or the user's edited values. An exercise is complete when all of its sets are complete.
 
 ## Cardio and sport
 
