@@ -4,7 +4,7 @@ Status: initial working draft. This describes domain ownership and conceptual re
 
 ## Versioned documents
 
-Weekly templates, applied weekly plans, workout routines, meals and timeline data are to be stored as versioned JSON documents. Distinguish a document's schema version from its content revision: schema versions identify structure; revisions track changes to content. PostgreSQL representation, version metadata, update and query patterns remain to be designed. Document versions must support copied snapshots and preserve historical records as specified. Timeline documents are derived projections; source domains remain authoritative.
+Weekly templates, applied weekly plans, workout routines, meals and timeline data are to be stored as versioned JSON documents. Distinguish a document's schema version from its content revision: schema versions identify structure; revisions track changes to content. PostgreSQL representation, version metadata, update and query patterns remain to be designed. Document versions must support copied snapshots and preserve historical records as specified. Timeline documents are derived projections; source domains remain authoritative. Food and exercise catalogue lists are intended to use tabular data. The representation of workout session records and other entities remains to be determined.
 
 ## Identity and Access
 
@@ -59,7 +59,7 @@ Timeline owns its PostgreSQL projection; source domains remain authoritative. Ev
 ## Cross-domain questions
 
 - Which aggregate boundaries and invariants apply within each domain?
-- How are document schema versions and content revisions represented, and are additional entities stored as versioned JSON documents?
+- How are document schema versions and content revisions represented, and which other entities should be documents or tabular records?
 - What exact identity and version information travels in copies and integration events?
 - How should a planned item refer to multiple related records, corrections and grouped activities?
 - How are date, time zone and ordering represented consistently across domains?
