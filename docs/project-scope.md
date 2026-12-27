@@ -6,13 +6,13 @@ Status: working draft
 
 Hanois is an open-source, self-hosted health data platform. It aims to give people control over their health data, bringing it together for use without relying exclusively on closed ecosystems.
 
-The long-term vision combines a health data hub with a dashboard: people can store and explore their data and use it outside Hanois.
+The vision combines a health data hub and dashboard with first-party workout and nutrition features: people can store and explore their data, manage workouts and nutrition, and use their data outside Hanois.
 
 ## Application approach
 
 Hanois will start as a web application with routine synchronisation. Developing a dedicated Android app is deferred for later consideration.
 
-Health Connect is an on-device Android data store accessed through Android APIs. A web application or server alone is not a direct Health Connect client. The Google Health API is a candidate for server-side integration using Google OAuth. It can provide Google Health account data, but access to all data held in Health Connect, including data from third-party sources, must not be assumed. Evaluate its data coverage and access requirements before choosing the integration.
+Health Connect is an on-device Android data store accessed through Android APIs. A web application or server alone is not a direct Health Connect client. The Google Health API is the intended initial source for synchronised weight, body measurements and baseline calorie data. The project creator has already proven access to weight and measurements in a proof of concept. Exact data coverage, sync behaviour and access requirements still need to be established.
 
 References: [Health Connect architecture](https://developer.android.com/health-and-fitness/health-connect/architecture), [Google Health API overview](https://developers.google.com/health/about), and [Google's integration guidance](https://developer.android.com/health-and-fitness/health-connect/migration/fit).
 
@@ -30,29 +30,33 @@ Signing in to Hanois and authorising access to Google Health data are distinct p
 
 The first release should support an end-to-end journey:
 
-1. Import available historical health data, with Google Health API under evaluation as a source.
+1. Import available historical health data from Google Health.
 2. Keep the Hanois copy in sync as new data becomes available.
 3. View the data and changes over time in a dashboard.
-4. Export data held by Hanois for use elsewhere.
+4. Provide first-party workout and nutrition features; their initial capabilities remain to be defined.
+5. Export data held by Hanois for use elsewhere.
 
-Health Connect data remains a priority. People should be able to continue using their existing devices and apps while Hanois maintains its own copy of available data. Whether Google Health API exposes the required third-party data needs verification.
+People should be able to continue using their existing devices and apps while Hanois maintains its own copy of available data. Weight, measurements and baseline calorie data are intended to come from Google Health. Workouts and nutrition are first-party Hanois features.
 
 ### Out of scope for the first release
 
-Manual entry of weight or other health metrics is out of scope. Measurements and activity displayed in the first release come from supported imports or integrations. Whether each desired metric is available remains to be verified.
+Manual entry of weight or other body metrics is out of scope. First-party workout and nutrition functionality remains in scope, with the exact features to be defined.
 
 ### Initial data and dashboard
 
 - Weight.
 - Waist measurements.
 - Steps.
-- Workouts.
+- Baseline calorie data.
+- Workouts and nutrition; details to be defined.
 
-The exact data available from Health Connect, including historical data and specific measurements, must be verified. The scope may need adjustment based on platform capabilities and permissions.
+The exact available data, historical coverage and sync behaviour remain to be confirmed.
 
 ## Open questions
 
-- Does the Google Health API expose the required measurements and activity, including data originating in Health Connect and third-party scales?
+- Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
+- Which workout and nutrition features are essential to the first release?
+- How should Hanois handle workouts available from Google Health alongside first-party workouts?
 - What Google Cloud, OAuth verification, and self-hosted deployment requirements apply to sign-in and health data access?
 - How should Hanois accounts, Google sign-in and Google Health data connections be linked, and what happens if access is revoked?
 - How are invitations issued, accepted, expired and revoked?
