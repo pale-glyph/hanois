@@ -68,9 +68,9 @@ These progression and deload amounts are provisional defaults and can be tuned l
 
 ## Nutrition
 
-Users can create meals composed of ingredients and mark a meal as eaten. A meal's nutrition comes from its ingredients. Hanois will import publicly available nutrition datasets and let users define custom foods.
+Users can create meals composed of ingredients and mark a meal as eaten. A meal's nutrition comes from its ingredients. When marking a meal as eaten, users can choose the portion consumed without changing the saved meal; the logged nutrition reflects that portion. Hanois will import publicly available nutrition datasets and let users define custom foods.
 
-The datasets, licensing, ingredient quantities, nutrition calculations and meal logging workflow remain to be defined.
+The datasets, licensing, ingredient quantities, nutrition calculation details and meal logging workflow remain to be defined.
 
 ## Open questions
 
