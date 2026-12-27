@@ -14,7 +14,7 @@ Hanois should support a plan-and-execute workflow, helping users make plans, fol
 
 ## Weekly planning
 
-Users create reusable meals and workout routines, then arrange them in a reusable weekly plan template. A template can be applied to a particular week; changes to that week's plan do not change the template. A plan can include different workout days and cardio days, such as a push/pull/legs routine with two cardio days. Cardio can be planned as an activity with a target duration and marked complete. Users also plan meals across the week. The daily view helps them see the plan for the day and mark activities and meals as completed.
+Users create reusable meals and workout routines, then arrange them in a reusable weekly plan template. A template can be applied to a particular week; changes to that week's plan do not change the template. A plan can include different workout days and cardio days, such as a push/pull/legs routine with two cardio days. Cardio can be planned as an activity with a target duration and marked complete. Users also plan meals across the week. The daily view helps them see the plan for the day and mark activities and meals as completed. Marking a planned meal complete also logs it as eaten and includes it in the daily nutrition totals. A daily button lets the user mark supplements as taken.
 
 The weekly plan's detailed completion behaviour remains an open question.
 
