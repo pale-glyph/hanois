@@ -12,6 +12,7 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 - **Frontend:** SolidJS application for the Hanois user experience.
 - **Application:** C# process exposing application capabilities to the frontend. Its internal domain boundaries and deployment shape remain to be designed.
+- **Timeline worker:** standalone event-consuming process that maintains the Timeline domain's PostgreSQL projection. Timeline queries and other application-facing capabilities can remain in the application process.
 - **Sync scheduler:** a Kubernetes CronJob calls an API to queue Google Health sync jobs on the agreed 15-minute schedule.
 - **Google Health worker:** separate, queue-driven process responsible for Google Health integration work. Multiple worker instances can run in parallel. The worker is part of the Health Data domain despite running as a separate process. It accesses that domain's PostgreSQL database directly using its own write-capable database user. Jobs are delivered through NATS JetStream. Each user can have at most one pending or running sync job; scheduled and manual duplicate requests are coalesced. If a worker fails during a sync, discard the failed attempt and requeue the user's job for retry, up to a maximum retry count. When retries are exhausted, raise an issue; alert delivery is out of scope. The retry count, issue representation, enforcement and failure detection remain to be designed.
 
@@ -23,6 +24,8 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 - Use a transactional outbox when a database change must reliably trigger a message: persist the change and its outgoing message in the same transaction in the owning domain's database, then publish asynchronously. A single outbox transaction must not be assumed to span separate domain databases.
 - Design publishing and consumption to tolerate retries and duplicate delivery. Worker operations must be idempotent or otherwise protect against duplicate effects.
 - Exact stream and consumer configuration, ordering, retry, failure handling, and outbox dispatch remain to be specified.
+
+Workers run as standalone processes. The exact deployment and scaling of each worker remain to be designed.
 
 ## Domain communication
 
