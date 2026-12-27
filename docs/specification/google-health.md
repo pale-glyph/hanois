@@ -1,0 +1,41 @@
+# V1 specification: Google Health integration
+
+Status: working draft. Requirements marked as open need further decisions or verification.
+
+## Purpose
+
+Bring supported Google Health data into the user's self-hosted Hanois account while allowing them to continue using their existing devices and applications.
+
+## Connection and permissions
+
+- Google is the first provider for signing in to Hanois.
+- The user must separately authorise access to Google Health data. The exact connection and consent flow remains to be designed.
+- Each user's Google Health connection and personal health data are isolated from other users.
+
+## Data and synchronisation
+
+- Import available historical data, subject to API access and data availability.
+- Synchronise every 15 minutes and provide a manual **Sync now** action.
+- Show the last successful sync time and display an error when a sync fails.
+- Synchronise available weight, body measurements, calorie burn, steps and activities. The project creator has proven access to weight and measurements in a proof of concept; precise coverage and historical availability for each type remain to be confirmed.
+- Show synced activities on the daily timeline. Related Hanois and Google Health activities should be grouped, with both sets of details available. A detected activity does not automatically complete planned cardio or sport; the user confirms completion.
+- A synced measurement does not automatically complete a planned measurement activity; the user confirms completion.
+
+## Dashboard and targets
+
+- Show daily steps and progress toward a step goal. Verify whether the goal is available from Google Health; if not, the user can set one in Hanois.
+- Show calorie burn alongside logged calorie intake.
+- Estimate daily burn from the previous seven days' average to calculate an estimated intake target using the user's chosen deficit. Label the result as an estimate.
+- When insufficient burn history is available, use a clearly labelled provisional sex-based fallback. The fallback values and transition to the seven-day average remain open.
+
+## Open questions
+
+- Which API data types and sources supply the required measurements, total calorie burn, steps and activities? What historical coverage is available?
+- Does the API expose the user's step goal?
+- How should sync handle updates, deletions, duplicate data, retries and delayed or missing readings?
+- What should happen when access is revoked or a connection fails?
+- How should the app identify and group related activities, especially when matches are uncertain?
+- How is the seven-day burn average calculated with incomplete data, and what fallback values apply?
+- What Google Cloud and OAuth requirements apply to a self-hosted installation?
+
+See [project scope](../project-scope.md), [planning](planning.md) and [nutrition](nutrition.md).
