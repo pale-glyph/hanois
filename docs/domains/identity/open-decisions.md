@@ -8,7 +8,7 @@ Status: work checklist. Agreed product requirements are in the [specification](s
 - [x] **Session storage and expiry:** use an opaque browser credential and derived Redis lookup key; expire after seven days idle or 30 days absolute. Sign-out deletes the record, and concurrent refresh must not recreate it.
 - [ ] **Session implementation:** specify atomic refresh, exact Redis key/verifier format and user-wide revocation when needed for future account lifecycle features.
 - [ ] **BFF security:** select cookie settings and a CSRF approach compatible with the Google callback; decide the OIDC library and server-side authentication-attempt store.
-- [ ] **Profile handling:** decide how missing provider claims behave. The agreed V1 profile has display name and email, refreshed at sign-in.
+- [x] **Profile handling:** retain existing display name or email when a later sign-in omits the corresponding claim.
 - [x] **Google Health connection:** the connection must use the same Google identity as sign-in; Health Data owns credentials and consent is separate.
 - [ ] **Connection identity verification:** define how verified identity is compared and how mismatches are handled.
 - [ ] **Identity events:** identify any real consumers before committing to events, payloads or an outbox flow.
