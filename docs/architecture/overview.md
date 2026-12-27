@@ -17,9 +17,9 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 ## Persistence and messaging
 
-- One PostgreSQL server hosts a separate database for each domain requiring durable storage. Each domain owns its database; Timeline owns an ephemeral Redis projection and its durable requirements remain to be designed.
+- One PostgreSQL server hosts a separate database for each domain, including Timeline. Each domain owns its database.
 - NATS JetStream provides durable asynchronous messaging for work including Google Health synchronisation.
-- Redis is ephemeral infrastructure and stores the Timeline domain's rebuildable projection. It must not be the sole durable store for authoritative application data.
+- Redis is ephemeral infrastructure available for caching or other non-durable uses; the Timeline projection is stored in PostgreSQL.
 - Use a transactional outbox when a database change must reliably trigger a message: persist the change and its outgoing message in the same transaction in the owning domain's database, then publish asynchronously. A single outbox transaction must not be assumed to span separate domain databases.
 - Design publishing and consumption to tolerate retries and duplicate delivery. Worker operations must be idempotent or otherwise protect against duplicate effects.
 - Exact stream and consumer configuration, ordering, retry, failure handling, and outbox dispatch remain to be specified.
@@ -43,7 +43,7 @@ The agreed domains are:
 
 - Identity and access.
 - Planning.
-- Timeline (event-driven Redis projection).
+- Timeline (event-driven PostgreSQL projection).
 - Workouts and exercise catalogue.
 - Nutrition, food catalogue and meals.
 - Health data and Google Health integration.
