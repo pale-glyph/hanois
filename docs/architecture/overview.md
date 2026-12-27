@@ -13,7 +13,7 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 - **Frontend:** SolidJS application for the Hanois user experience.
 - **Application:** C# process exposing application capabilities to the frontend. Its internal domain boundaries and deployment shape remain to be designed.
 - **Sync scheduler:** a Kubernetes CronJob calls an API to queue Google Health sync jobs on the agreed 15-minute schedule.
-- **Google Health worker:** separate, queue-driven process responsible for Google Health integration work. Multiple worker instances can run in parallel. Jobs are delivered through NATS JetStream. Each user can have at most one pending or running sync job; scheduled and manual duplicate requests are coalesced. If a worker fails during a sync, discard the failed attempt and requeue the user's job for retry, up to a maximum retry count. When retries are exhausted, raise an issue; alert delivery is out of scope. The retry count, issue representation, enforcement and failure detection remain to be designed.
+- **Google Health worker:** separate, queue-driven process responsible for Google Health integration work. Multiple worker instances can run in parallel. The worker is part of the Health Data domain despite running as a separate process. It accesses that domain's PostgreSQL database directly using its own write-capable database user. Jobs are delivered through NATS JetStream. Each user can have at most one pending or running sync job; scheduled and manual duplicate requests are coalesced. If a worker fails during a sync, discard the failed attempt and requeue the user's job for retry, up to a maximum retry count. When retries are exhausted, raise an issue; alert delivery is out of scope. The retry count, issue representation, enforcement and failure detection remain to be designed.
 
 ## Persistence and messaging
 
@@ -52,7 +52,7 @@ Their detailed ownership and interactions remain to be designed; see [domain bou
 ## Open design questions
 
 - What detailed ownership boundaries best fit the agreed domains?
-- What data does each domain own, and how are access boundaries enforced across domain databases?
+- What data does each domain own, and how are access boundaries and database permissions enforced across domain databases and processes?
 - What are the sync API and application-to-worker contracts, outbox dispatch, retry, ordering and idempotency requirements?
 - How is per-user sync uniqueness enforced across queued, running and retried jobs, and how are worker failure and requeueing handled?
 - What is the maximum retry count, and how is an exhausted-retry issue represented?
