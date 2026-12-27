@@ -14,13 +14,13 @@ Status: the five domain boundaries are agreed. Each domain owns its PostgreSQL d
 
 - Planning copies a versioned meal or routine into a plan; Nutrition and Workouts own the respective source content.
 - Logging a planned meal creates a Nutrition record; completing a planned workout creates or completes a Workouts session. Planning reflects completion without owning the underlying records.
-- Planning owns planned items and their completion state. A separate composed read view presents the daily timeline using data from Planning, Workouts, Nutrition and Health data without taking ownership of their underlying records. It should allow entries from additional systems in future. The composition mechanism, matching and grouping remain to be designed.
+- Planning owns planned items and their completion state. A composed read view in ephemeral Redis presents the daily timeline using data from Planning, Workouts, Nutrition and Health data without taking ownership of their underlying records. It must be rebuildable from the owning domains if Redis is cleared and should allow entries from additional systems in future. The refresh, invalidation, matching and grouping mechanisms remain to be designed.
 - Nutrition and dashboard views need health data such as calorie burn and steps without assuming a cross-database transaction or direct ownership of another domain's database.
 - Each domain uses its own transaction boundary and outbox when durable messages are needed. Interfaces, integration events, projections and failure handling remain open.
 
 ## Questions
 
-- How is the composed timeline read view built and refreshed, and how do additional systems contribute entries?
+- How is the Redis timeline composed, refreshed and invalidated, and how do additional systems contribute entries?
 - Where do dashboard composition and calorie-target calculations belong?
 
 See [architecture overview](overview.md) and [planning specification](../specification/planning.md).
