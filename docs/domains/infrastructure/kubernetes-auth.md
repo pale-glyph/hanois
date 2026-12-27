@@ -6,7 +6,16 @@ Status: initial design for review.
 
 Infrastructure owns a standalone, internal Kubernetes authentication service. It validates Kubernetes workload identities on behalf of the main Hanois API, keeping Kubernetes API access and TokenReview permissions out of the internet-facing API pod. The service authenticates workloads; Hanois still authorises the verified identity for specific operations.
 
-## Proposed flow
+## Validation alternatives
+
+A separate TokenReview wrapper is not required to validate Kubernetes service-account tokens. Two options remain open:
+
+- **Dedicated internal TokenReview service:** the service has restricted Kubernetes API access; the public API delegates validation over an authenticated, protected channel. This checks bound-object validity but introduces another trust boundary, credential handling, runtime dependency and failure mode.
+- **Local OIDC token validation:** the API validates projected tokens using trusted issuer metadata and signing keys without TokenReview permissions. Signature, issuer, intended audience and lifetime must be validated, with a trusted approach to key provisioning and rotation. Unlike TokenReview, offline validation cannot detect deletion of a bound Pod or ServiceAccount before token expiry. Discovery or key retrieval may still require network access to an issuer or a separately provisioned trusted key source.
+
+Either approach still requires Hanois to authorise the verified service-account identity for the specific operation. The separate service remains the currently documented proposal, not a final decision.
+
+## Proposed flow (dedicated service)
 
 1. A worker or CronJob uses a projected short-lived ServiceAccount token intended for the Hanois internal API audience.
 2. The workload presents its token to the Hanois API when calling a service operation.
@@ -31,4 +40,4 @@ The API must treat an unavailable or indeterminate authentication service as aut
 - How are independently rotated tokens read by workers and how is the service exercised in development?
 - What Infrastructure services, if any, require durable state or their own database?
 
-Reference: [Kubernetes service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/).
+References: [Kubernetes service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/) and [service account administration](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/).
