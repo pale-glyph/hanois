@@ -20,7 +20,7 @@ The exact relationship between templates, weekly plans and planned item copies r
 ## Workouts
 
 - **Exercise:** shared catalogue item with versions and creator ownership; it can be archived.
-- **Routine:** a user's named, ordered workout definition containing copies of exercises, planned sets, reps, optional weights and rest durations.
+- **Routine:** a private, user-owned, named and ordered workout definition containing copies of exercises, planned sets, reps, optional weights and rest durations.
 - **Workout session:** a user's performance of a routine, with start and end times, status and recorded exercise order. A partial session is retained.
 - **Recorded set:** checked-off reps and optional weight. Unchecked sets are not recorded as performed.
 
