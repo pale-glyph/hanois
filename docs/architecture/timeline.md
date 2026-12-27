@@ -16,12 +16,12 @@ For V1, every relevant event triggers a rebuild of the affected user's timeline 
 
 Timeline consumes events from JetStream using a durable consumer and acknowledges an event after the corresponding rebuild is successfully committed. Failed rebuilds are retried. Duplicate events may cause additional rebuilds. Automatic activity grouping is part of the projection and never confirms a planned activity by itself.
 
-A delete event causes a fresh rebuild rather than an individual projection deletion. Rebuilds acquire an atomic per-user lock before reading source data and hold it until the rebuilt projection is committed, preventing overlapping rebuilds for the same user's timeline. The lock has a timeout, and each rebuild has a maximum runtime. Failure or process loss must allow the lock to expire and the rebuild to be retried. An expired lock must not allow an old worker to overwrite a newer rebuild. Events arriving during a rebuild must still cause a subsequent rebuild. Timeout values, fencing, lock mechanism, source consistency and recovery protocol remain to be designed.
+A delete event causes a fresh rebuild rather than an individual projection deletion. Rebuilds acquire an atomic per-user lock before reading source data and hold it until the rebuilt projection is committed, preventing overlapping rebuilds for the same user's timeline. The lock timeout and maximum rebuild runtime are both 30 seconds for now. A worker abandons generation if it exceeds the limit. Each acquisition has a unique worker-generated ownership token. Before committing the projection, the worker must atomically verify that the token still owns an unexpired lock as part of the same database transaction as the projection write; a standalone check followed by a separate write is insufficient. A worker may release only its own lock. Failure or process loss must allow the lock to expire and the rebuild to be retried. An expired lock must not allow an old worker to overwrite a newer rebuild. Events arriving during a rebuild must still cause a subsequent rebuild. The exact PostgreSQL locking and fencing implementation, clock semantics, source consistency and recovery protocol remain to be designed.
 
 ## Open decisions
 
 - What are the exact event types, timeline-facing fields and schemas for each event family?
-- How are the atomic per-user lock, timeout, maximum runtime and stale-worker fencing implemented, and what are their configured values?
+- How are the atomic per-user lock, 30-second timeout, maximum runtime and stale-worker fencing implemented in PostgreSQL?
 - What source read and catch-up protocol ensures a correct rebuild, including changes and deletions during a rebuild?
 - What date ranges and user data are rebuilt eagerly or on demand?
 - What matching and grouping rules apply to Google Health activities and Hanois records?
