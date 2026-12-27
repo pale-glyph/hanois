@@ -37,6 +37,10 @@ The first release should support an end-to-end journey:
 
 Health Connect data remains a priority. People should be able to continue using their existing devices and apps while Hanois maintains its own copy of available data. Whether Google Health API exposes the required third-party data needs verification.
 
+### Out of scope for the first release
+
+Manual entry of weight or other health metrics is out of scope. Measurements and activity displayed in the first release come from supported imports or integrations. Whether each desired metric is available remains to be verified.
+
 ### Initial data and dashboard
 
 - Weight.
@@ -57,7 +61,6 @@ The exact data available from Health Connect, including historical data and spec
 - What permissions and platform restrictions apply, including access to historical data?
 - How should synchronisation handle offline periods, retries, updates and deletions?
 - Which data sources, units and workout details should be supported initially?
-- How will manual entry work when a measurement is unavailable through Health Connect?
 - What export format and level of detail will the first release support?
 - What are the requirements for deployment, privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
