@@ -9,7 +9,7 @@ Identity manages Hanois users, human sign-in, application sessions and roles. It
 ## Agreed V1 behaviour
 
 - Google is the initial sign-in provider. The SolidJS application uses a BFF in the main application process.
-- The first user is an administrator. V1 is intended for one user in practice, but the platform must support multiple users with isolated personal data. Invitations and additional-user onboarding are deferred.
+- The initial administrator's email is provided to the pod as a Kubernetes Secret. A validated Google identity with a verified matching email can create the first administrator; the bootstrap operation must be atomic. V1 is intended for one user in practice, but the platform must support multiple users with isolated personal data. Invitations and additional-user onboarding are deferred.
 - Users own their personal plans, templates, routines, sessions, food logs and health data. Shared food, meal and exercise definitions can be edited or archived by their creator or an administrator.
 - Signing in to Hanois does not itself authorise Google Health access; the user grants that separately.
 - Workloads use Kubernetes service-account identity rather than human sessions; API keys are out of scope.
@@ -19,7 +19,7 @@ Identity manages Hanois users, human sign-in, application sessions and roles. It
 1. The browser requests sign-in through the BFF. The server creates a short-lived, correlated authentication attempt and redirects to Google.
 2. The provider returns to the BFF callback. An established OIDC implementation validates the response and required correlation and replay protections.
 3. Identity resolves the user using the verified provider issuer and subject. Email and display name are profile attributes rather than account-linking keys.
-4. For an existing active account, the BFF establishes an application session. For initial account creation, apply a separately configured bootstrap policy. Reject unknown identities after bootstrap until onboarding is defined.
+4. For an existing active account, the BFF establishes an application session. For initial account creation, require the verified provider email to match the email injected as a Kubernetes Secret. Reject unknown identities after bootstrap until onboarding is defined.
 5. The browser uses the BFF session for subsequent requests; provider credentials do not need to be exposed to browser code.
 
 Google Health connection remains an explicit separate action. A signed-in user can use Hanois while the Health Data connection is unavailable, subject to other product requirements.
@@ -29,9 +29,9 @@ Google Health connection remains an explicit separate action. A signed-in user c
 - Requests are associated with the authenticated user rather than trusting client-provided user IDs.
 - Session credentials are protected in transit and stored in secure, HTTP-only cookies with an appropriate SameSite policy; state-changing browser requests require an agreed CSRF defense.
 - Signing out invalidates the Hanois session. It does not automatically disconnect Google Health or delete its data.
-- Disabled, expired or revoked sessions cannot access protected operations. Exact expiry and session store remain open.
+- Disabled, expired or revoked sessions cannot access protected operations. Sessions are stored as keyed Redis records; exact expiry remains open. Losing Redis sessions signs users out without deleting accounts or Health Data connections.
 - Missing/invalid identity is distinguished from an authenticated actor lacking permission. Avoid exposing another user's data through errors.
-- Initial administrator provisioning must be safe under concurrent first sign-ins. How the initial Google identity is pre-authorized remains undecided; a publicly reachable first-visitor-wins flow is not assumed.
+- Initial administrator provisioning must be safe under concurrent first sign-ins. The configured secret and verified email gate the initial identity; a publicly reachable first-visitor-wins flow is not used.
 
 ## Acceptance scenarios
 
@@ -45,8 +45,8 @@ Google Health connection remains an explicit separate action. A signed-in user c
 
 ## Open decisions
 
-- How is the initial administrator identity pre-authorized, and how is access recovered if it is unavailable?
-- What session store, expiry, cookie and CSRF strategy should V1 use?
+- How are bootstrap email matching, secret rotation and administrator recovery handled?
+- What Redis key design, expiry, cookie and CSRF strategy should V1 use?
 - Which Google identity attributes are retained, and what are their lifecycle and retention rules?
 - How are future sign-in providers and account linking supported without unsafe implicit linking?
 - What do disablement, deletion, session revocation and ownership of shared content mean across domains?
