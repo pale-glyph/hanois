@@ -4,7 +4,7 @@ Status: work checklist. Agreed product requirements are in the [specification](s
 
 ## V1 decisions and design
 
-- [ ] **Administrator recovery and bootstrap comparison:** agree an operator-controlled recovery procedure and conservative email matching policy. Preserve the existing user ID and never transfer access merely because the bootstrap secret changes.
+- [ ] **Bootstrap email comparison:** define a conservative comparison policy for the configured email and verified provider email. Changing the bootstrap secret must not transfer the existing account.
 - [ ] **Session storage and revocation:** agree Redis key and credential-verifier format, atomic idle refresh, expiry and user-wide revocation. Limits are already agreed: seven days idle and 30 days absolute.
 - [ ] **BFF security:** select cookie settings and a CSRF approach compatible with the Google callback; decide the OIDC library and server-side authentication-attempt store.
 - [ ] **Profile handling:** decide how missing provider claims behave. The agreed V1 profile has display name and email, refreshed at sign-in.
@@ -14,6 +14,8 @@ Status: work checklist. Agreed product requirements are in the [specification](s
 - [ ] **Acceptance and verification:** turn the scenarios in [design proposals](design-proposals.md) into testable acceptance criteria and resolve dependencies on session storage and provider configuration.
 
 ## Deferred beyond V1
+
+- [ ] Administrator recovery and replacement identity relinking.
 
 - [ ] Invitation and additional-user onboarding.
 - [ ] User deletion and disablement interfaces, cross-domain cleanup and shared-content ownership on account removal.
