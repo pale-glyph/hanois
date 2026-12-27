@@ -4,7 +4,7 @@ Status: proposals for review; these do not supersede agreed requirements. Open p
 
 ## Bootstrap and recovery
 
-- Compare the configured bootstrap email with the validated provider's verified email under an explicit, conservative comparison policy. Do not infer account equivalence by stripping dots or plus tags. Treat the provider's issuer and subject as the stable identity after bootstrap.
+- Compare the configured bootstrap email and validated provider's verified email case-insensitively, without stripping dots or plus tags. Treat the provider's issuer and subject as the stable identity after bootstrap.
 - Use a database-protected singleton bootstrap state so the no-user check, administrator creation, provider link and bootstrap completion commit atomically. A failed or concurrent attempt must not create another account or leave partial state.
 - Fail closed if the bootstrap secret is absent or invalid before bootstrap. After bootstrap, changing it does not modify the existing account.
 - Administrator recovery and replacement identity relinking are out of scope for V1. Never silently relink an existing account by email.
