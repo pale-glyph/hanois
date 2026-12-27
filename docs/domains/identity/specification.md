@@ -47,10 +47,6 @@ Google Health connection remains an explicit separate action. A signed-in user c
 
 ## Open decisions
 
-- What is the exact operator recovery procedure and email comparison policy?
-- What Redis key design, exact cookie settings and CSRF implementation should V1 use?
-- How are missing or changed Google profile claims handled, and how long is profile data retained after account removal?
-- How are future sign-in providers and account linking supported without unsafe implicit linking?
-- For a future release, what do disablement, deletion, session revocation and shared-content ownership mean across domains?
+See [Identity open decisions](open-decisions.md).
 
 See [data model](data-model.md), [service contracts](service-contracts.md) and [workload authentication](../infrastructure/kubernetes-auth.md).
