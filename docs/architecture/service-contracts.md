@@ -4,12 +4,12 @@ Status: proposed contract design for review. Operation names describe capabiliti
 
 ## Boundaries
 
-The SolidJS client calls the main C# application's API. Domain capabilities are exposed through their owning domains. Immediate cross-domain requests use interfaces; durable asynchronous work uses JetStream. Each domain owns its database and transaction boundary. The standalone Google Health worker writes within Health Data's boundary; the standalone Timeline worker reads source data through the main API and writes Timeline's projection database.
+The SolidJS client accesses application capabilities through a Backend for Frontend (BFF) hosted by the main C# application. Human users authenticate with OAuth using Google as the initial provider; service callers use API keys. BFF session handling, API key lifecycle and exact endpoint boundaries remain to be designed. Domain capabilities are exposed through their owning domains. Immediate cross-domain requests use interfaces; durable asynchronous work uses JetStream. Each domain owns its database and transaction boundary. The standalone Google Health worker writes within Health Data's boundary; the standalone Timeline worker reads source data through the main API and writes Timeline's projection database.
 
 ## Common contract rules
 
 - User-facing operations derive the acting user from the authenticated session; an arbitrary user ID supplied by a client must not grant access to another user's records.
-- Internal worker operations require service authentication and explicit authorisation for their purpose; the mechanism is undecided. Internal timeline source requests identify the target user and day.
+- Workers and other service callers use API keys with explicit authorisation appropriate to their purpose. Internal timeline source requests identify the target user and day. API key provisioning, scopes and rotation remain to be designed.
 - Commands return a clear success or failure result. Where work is asynchronous, acceptance means queued or coalesced, not completed. User-visible sync status exposes the last successful sync and errors.
 - Propose stable identifiers, an operation/correlation ID for tracing, and explicit validation, unauthenticated, forbidden, not-found, conflict and transient-failure outcomes. Transport mapping remains to be designed.
 - Mutable versioned definitions and active workout sessions need concurrency checks. A stale workout save must not silently overwrite: the user can explicitly choose overwrite or discard. Retried commands that create records need a defined idempotency strategy.
@@ -105,7 +105,7 @@ The source read and lock contracts, event envelope, authentication, and failure/
 
 ## Decisions still needed
 
-- API transport and endpoint design; public and internal API boundaries and worker authentication.
+- API transport and endpoint design; BFF session handling, public/internal boundaries and API key provisioning, scope and rotation.
 - Command idempotency and recovery for cross-domain completion, moves and plan replacement.
 - Source-read consistency and rebuild race handling, especially changes arriving during a rebuild.
 - Actual event names, schemas, subject naming, versioning and payload minimisation.
