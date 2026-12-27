@@ -30,7 +30,7 @@ Status: proposals for review; these do not supersede agreed requirements. Open p
 
 ## Events and scope
 
-- Proposed V1: do not publish speculative Identity events. Add events only when a documented consumer requires durable notification, using the Identity outbox with minimal payload. Authorization remains enforced by the owning domain and current actor context.
+- Identity publishes no integration events in V1. Authorization remains enforced by the owning domain and current actor context.
 - Multi-provider linking, invitation, account deletion/disablement interfaces and cross-domain deletion are deferred. They must not be silently implemented through email-based account linking.
 
 ## Verification scenarios
