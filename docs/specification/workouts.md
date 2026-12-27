@@ -14,7 +14,7 @@ Status: working draft.
 - Each set is a row with editable repetitions and weight. Session values default to the routine's targets; the user can view their most recent performance alongside them.
 - The user checks off a set to record its displayed values. An exercise is complete when all its sets are checked off.
 - The user can add and remove set rows, skip an exercise entirely, finish the session, or save it as partial. Only checked sets are recorded as performed.
-- Persist in-progress workout data in browser local storage so the user can resume after closing the browser or losing connectivity. Synchronise changes with the server when possible. Use a version field to detect conflicting writes and prevent silent overwrites; the exact conflict and locking behaviour remains to be defined.
+- Persist in-progress workout data in browser local storage so the user can resume after closing the browser or losing connectivity. Synchronise changes with the server when possible. Use optimistic concurrency with a version field to detect conflicting writes. If the server version has changed, tell the user and let them choose to overwrite the server version with the local draft or discard the local draft. Do not overwrite silently.
 - Record the session start and end times, including for partial sessions. Use these times as an input when reconciling sessions with Google Health activities.
 - Session results do not automatically change the saved routine's targets.
 - The last-performance view shows recorded sets from the last performance, including a partial session, leaving gaps for sets that were not performed.
@@ -33,7 +33,7 @@ Gym equipment configuration and dedicated progression or deload buttons are out 
 
 - How should exercises be reordered while creating or editing a routine?
 - How are bodyweight or duration-based exercises represented when a set has no weight or repetitions?
-- How are local drafts reconciled with server changes after an interruption or version conflict, and how are locks acquired and released?
+- How should the app present local and server versions when resolving a workout conflict?
 - How should session times be compared to Google Health activities when reconciling them?
 
 See [project scope](../project-scope.md) and [planning](planning.md).
