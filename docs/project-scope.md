@@ -56,13 +56,13 @@ The exact available data, historical coverage and sync behaviour remain to be co
 
 Users plan and create named workouts in advance, choosing their own exercises and setting initial sets, repetitions and weights rather than relying on automatically selected exercises. Hanois provides a built-in exercise list and allows users to create their own exercises. Custom exercises are private to their creator. On a given day, they start and perform a session of a chosen workout. Hanois should provide simple controls to:
 
-- Increase each set's weight and reduce its reps by one, with a minimum of one rep.
+- Prompt the user for a new weight, apply it across all sets of the selected exercise, and reduce each set's reps by one, with a minimum of one rep.
 - Increase repetitions by one per set.
 - Deload each set by reducing its weight, keeping reps unchanged.
 
 During a workout, default each exercise's sets, repetitions and weights to the user's most recent performance of that exercise, and allow the user to override the numbers performed. This default is based on the exercise, including when it appears in another workout. When an exercise has no previous performance, use the values entered while planning as the starting point; the user can edit them during the session. Each row represents one set, with editable fields for repetitions and weight; users can add or remove set rows. Include a cooldown/rest timer that the user starts manually.
 
-Gym and equipment weight configuration are out of scope. How much weight to add or remove for each adjustment remains to be decided.
+Gym and equipment weight configuration are out of scope. The weight bump prompts for the new weight. How much weight to remove for a deload remains to be decided.
 
 These progression and deload amounts are provisional defaults and can be tuned later. The timer's remaining behaviour is not yet defined. Workout creation and history need further scoping, including the persistence of adjustments.
 
@@ -75,7 +75,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 ## Open questions
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
-- What should workout creation, execution and history include, and how should weight increments and deload amounts work without gym configuration?
+- What should workout creation, execution and history include, and how should deload amounts work without gym configuration?
 - Which Open Food Facts CSV export and fields will be imported, and what licensing obligations apply?
 - How should ingredient quantities, portions and nutrition totals work?
 - How should meal consumption be recorded, edited or deleted?
