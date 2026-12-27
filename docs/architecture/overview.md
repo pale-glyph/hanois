@@ -10,6 +10,7 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 ## Processes
 
+- **Infrastructure authentication service:** standalone internal service that validates Kubernetes workload identities on behalf of the API; see [Kubernetes authentication](../domains/infrastructure/kubernetes-auth.md).
 - **Frontend:** SolidJS application for the Hanois user experience.
 - **Application:** C# process hosting the API and exposing domain capabilities, including Timeline queries, to the frontend. Its internal domain organisation remains to be designed.
 - **Timeline worker:** standalone event-consuming process that maintains the Timeline domain's PostgreSQL projection. Timeline queries are served by the API in the main application process.
@@ -18,7 +19,7 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 ## Persistence and messaging
 
-- One PostgreSQL server hosts a separate database for each domain, including Timeline. Each domain owns its database.
+- One PostgreSQL server hosts a separate database for each domain requiring durable storage, including Timeline. Each domain owns its database; Infrastructure's persistence needs are open.
 - NATS JetStream provides durable asynchronous messaging for work including Google Health synchronisation.
 - Redis is ephemeral infrastructure available for caching or other non-durable uses; the Timeline projection is stored in PostgreSQL.
 - Use a transactional outbox when a database change must reliably trigger a message: persist the change and its outgoing message in the same transaction in the owning domain's database, then publish asynchronously. A single outbox transaction must not be assumed to span separate domain databases.
@@ -44,6 +45,7 @@ Domains communicate through direct interfaces for operations requiring an immedi
 
 The agreed domains are:
 
+- Infrastructure.
 - Identity and access.
 - Planning.
 - Timeline (event-driven PostgreSQL projection).
