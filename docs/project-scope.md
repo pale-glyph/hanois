@@ -6,7 +6,7 @@ Status: working draft
 
 Hanois is an open-source, self-hosted health data platform. It aims to give people control over their health data, bringing it together for use without relying exclusively on closed ecosystems.
 
-The vision combines a health data hub and dashboard with first-party workout and nutrition features: people can store and explore their data, manage workouts and nutrition, and use their data outside Hanois.
+The vision combines a health data hub and dashboard with first-party workout and nutrition features: people can store and explore their data, and manage workouts and nutrition.
 
 ## Product direction
 
@@ -53,14 +53,13 @@ The first release should support an end-to-end journey:
 1. Import available historical health data from Google Health.
 2. Keep the Hanois copy in sync as new data becomes available.
 3. View the data and changes over time in a dashboard.
-4. Provide first-party workout and nutrition features; their initial capabilities remain to be defined.
-5. Export data held by Hanois for use elsewhere.
+4. Provide first-party workout and nutrition features.
 
 People should be able to continue using their existing devices and apps while Hanois maintains its own copy of available data. Weight, measurements and baseline calorie data are intended to come from Google Health. Workouts and nutrition are first-party Hanois features.
 
 ### Out of scope for the first release
 
-Manual entry of weight or other body metrics, shopping guides and gamification are out of scope for the first release. First-party workout and nutrition functionality remains in scope, with the exact features to be defined.
+Manual entry of weight or other body metrics, shopping guides, gamification and data export are out of scope for the first release. First-party workout and nutrition functionality remains in scope, with the exact features to be defined.
 
 ### Initial data and dashboard
 
@@ -107,7 +106,6 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What permissions and platform restrictions apply, including access to historical data?
 - How should synchronisation report status and handle offline periods, retries, updates and deletions?
 - Which data sources, units and workout details should be supported initially?
-- What export format and level of detail will the first release support?
 - What are the application requirements for privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
 - How do plan edits affect the displayed completion state of planned items?
