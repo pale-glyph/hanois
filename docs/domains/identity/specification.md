@@ -29,7 +29,7 @@ Google Health connection remains an explicit separate action. A signed-in user c
 ## Proposed session and authorization behaviour
 
 - Requests are associated with the authenticated user rather than trusting client-provided user IDs.
-- Session credentials are protected in transit and stored in secure, HTTP-only cookies with an appropriate SameSite policy; state-changing browser requests require an agreed CSRF defense.
+- Session credentials are protected in transit and stored in secure, HTTP-only cookies scoped to the Hanois site with an appropriate SameSite policy. State-changing browser requests must be protected against CSRF. The library and exact configuration remain implementation choices.
 - Signing out invalidates the Hanois session. It does not automatically disconnect Google Health or delete its data.
 - Disabled, expired or revoked sessions cannot access protected operations. Sessions are stored as keyed Redis records and expire after 30 days at most or seven days of inactivity, whichever comes first. Losing Redis sessions signs users out without deleting accounts or Health Data connections.
 - Missing/invalid identity is distinguished from an authenticated actor lacking permission. Avoid exposing another user's data through errors.
@@ -48,7 +48,7 @@ Google Health connection remains an explicit separate action. A signed-in user c
 ## Open decisions
 
 - What is the exact operator recovery procedure and email comparison policy?
-- What Redis key design, cookie settings and CSRF strategy should V1 use?
+- What Redis key design, exact cookie settings and CSRF implementation should V1 use?
 - How are missing or changed Google profile claims handled, and how long is profile data retained after account removal?
 - How are future sign-in providers and account linking supported without unsafe implicit linking?
 - For a future release, what do disablement, deletion, session revocation and shared-content ownership mean across domains?
