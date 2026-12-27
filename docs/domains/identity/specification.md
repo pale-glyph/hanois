@@ -30,6 +30,7 @@ Google Health connection remains an explicit separate action. A signed-in user c
 
 - Requests are associated with the authenticated user rather than trusting client-provided user IDs.
 - Session credentials are protected in transit and stored in secure, HTTP-only cookies scoped to the Hanois site with an appropriate SameSite policy. State-changing browser requests must be protected against CSRF. The library and exact configuration remain implementation choices.
+- An opaque browser credential maps to a derived Redis lookup key; the raw credential is not stored or logged. Idle refresh must not extend the 30-day absolute limit or recreate a signed-out session.
 - Signing out invalidates the Hanois session. It does not automatically disconnect Google Health or delete its data.
 - Disabled, expired or revoked sessions cannot access protected operations. Sessions are stored as keyed Redis records and expire after 30 days at most or seven days of inactivity, whichever comes first. Losing Redis sessions signs users out without deleting accounts or Health Data connections.
 - Missing/invalid identity is distinguished from an authenticated actor lacking permission. Avoid exposing another user's data through errors.
