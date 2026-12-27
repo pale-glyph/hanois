@@ -4,7 +4,7 @@ Status: initial working draft. This describes domain ownership and conceptual re
 
 ## Versioned documents
 
-Weekly templates, applied weekly plans, workout routines, meals and timeline data are to be stored as versioned JSON documents. Distinguish a document's schema version from its content revision: schema versions identify structure; revisions track changes to content. PostgreSQL representation, version metadata, update and query patterns remain to be designed. Document versions must support copied snapshots and preserve historical records as specified. Timeline documents are derived projections; source domains remain authoritative. Food and exercise catalogue lists are intended to use tabular data. The representation of workout session records and other entities remains to be determined.
+Weekly templates, applied weekly plans, workout routines, meals and timeline data are to be stored as versioned JSON documents. Distinguish a document's schema version from its content revision: schema versions identify structure; revisions track changes to content. PostgreSQL representation, version metadata, update and query patterns remain to be designed. Document versions must support copied snapshots and preserve historical records as specified. Timeline documents are derived projections; source domains remain authoritative. Food and exercise catalogue lists are intended to use tabular data. Workout sessions are JSON documents without retained content revision history, since they change frequently. Active-session saves still use an optimistic concurrency version field; that token does not imply retaining prior document revisions. Queryable metadata and the representation of other entities remain to be determined.
 
 ## Identity and Access
 
@@ -25,7 +25,7 @@ The exact relationship between templates, weekly plans and planned item copies r
 
 - **Exercise:** shared catalogue item with versions and creator ownership; it can be archived.
 - **Routine:** a private, user-owned, named and ordered workout definition containing copies of exercises, planned sets, reps, optional weights and rest durations.
-- **Workout session:** a user's performance of a routine, with start and end times, status and recorded exercise order. A partial session is retained.
+- **Workout session:** a user's performance of a routine, stored as a JSON document with start and end times, status and recorded exercise order; prior content revisions are not retained. A partial session is retained.
 - **Recorded set:** checked-off reps and optional weight. Unchecked sets are not recorded as performed.
 
 The model must allow the same exercise to appear more than once in a routine.
