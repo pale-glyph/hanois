@@ -8,7 +8,9 @@ Status: the five domain boundaries are agreed. Each domain owns its PostgreSQL d
 | Planning | Weekly templates and applied plans, daily timeline, planned activities and completion state. | Plan templates, weekly plans, planned item snapshots, completion state. |
 | Workouts | Exercise catalogue, routines, workout sessions, sets and rest settings. | Exercises and versions, routines and exercise snapshots, sessions and recorded sets. |
 | Nutrition | Food and meal catalogue, ingredient nutrition, food logging, macro and deficit targets. | Foods and versions, meals and ingredient snapshots, food logs and nutrition targets. |
-| Health data | Imported measurements, calorie burn, steps and detected activities; Google Health sync and connection state. | Imported readings and activity records, per-user sync state, connection metadata. Credential storage approach remains open. |
+| Health data | Imported measurements, calorie burn, steps and detected activities; Google Health sync and connection state. | Original provider data and a Hanois representation of imported readings and activities, per-user sync state, and connection metadata. Credential storage approach remains open. |
+
+Health Data retains the original Google Health data alongside its Hanois representation. Source revisions and deletions are reflected in Hanois as specified by the integration behaviour. The exact retained payload, mapping and storage model remain to be designed.
 
 ## Cross-domain interactions to design
 
