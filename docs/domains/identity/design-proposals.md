@@ -20,7 +20,7 @@ Status: proposals for review; these do not supersede agreed requirements. Open p
 ## Sign-in attempt and profile
 
 - Keep short-lived authentication attempt state in Redis or an equivalent server-side store. The OIDC integration must use the library's correlation, state, nonce and PKCE protections as applicable; reject expired, mismatched or replayed callbacks. Use an explicit allowlist for return paths and do not log credentials.
-- Create/update profile fields from validated claims when present. Proposed fallback: retain the previously stored value when an optional claim is absent; do not erase it silently. The verified email requirement for first bootstrap still applies. Do not use refreshed profile email to switch account ownership.
+- Create/update profile fields from validated claims when present. Retain the previously stored value when an optional claim is absent; do not erase it silently. The verified email requirement for first bootstrap still applies. Do not use refreshed profile email to switch account ownership.
 - Proposed V1 minimisation: store only issuer, subject, display name, email and required lifecycle metadata. Omit optional last-authentication timestamps unless a clear operational need is agreed.
 
 ## Identity and Health Data
@@ -40,5 +40,5 @@ Status: proposals for review; these do not supersede agreed requirements. Open p
 - A copied, revoked, expired or unknown session credential cannot authenticate; idle refresh never extends the absolute 30-day boundary.
 - Sign-out and an overlapping session refresh cannot recreate the signed-out session. Redis loss signs the user out without deleting domain data.
 - CSRF attempts, replayed or mismatched OIDC callbacks and unapproved return paths are rejected; the legitimate Google callback works with the chosen cookie policy.
-- An absent optional profile claim does not erase existing profile data under the proposed policy; a changed email cannot implicitly relink another account.
+- An absent optional profile claim does not erase existing profile data under the agreed policy; a changed email cannot implicitly relink another account.
 - Sign-in alone never connects Google Health; a human and a workload identity cannot impersonate one another.
