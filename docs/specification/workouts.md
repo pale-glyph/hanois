@@ -10,7 +10,7 @@ Status: working draft.
 
 ## Workout sessions
 
-- A user starts a session from a routine. The session initially follows the routine's exercise order, but the user can reorganise exercises during the session to accommodate circumstances such as equipment availability. How session reordering affects the saved routine remains open.
+- A user starts a session from a routine. The session initially follows the routine's exercise order, but the user can reorganise exercises during the session to accommodate circumstances such as equipment availability. Session reordering does not change the saved routine's order.
 - Each set is a row with editable repetitions and weight. Session values default to the routine's targets; the user can view their most recent performance alongside them.
 - The user checks off a set to record its displayed values. An exercise is complete when all its sets are checked off.
 - The user can add and remove set rows, finish the session, or save it as partial. Only checked sets are recorded as performed.
@@ -29,7 +29,6 @@ Gym equipment configuration and dedicated progression or deload buttons are out 
 
 ## Open questions
 
-- Does changing the exercise order during a session change the saved routine?
 - How should exercises be reordered while creating or editing a routine?
 - How are bodyweight or duration-based exercises represented when a set has no weight or repetitions?
 - What should happen if the workout is interrupted before it is finished or saved as partial?
