@@ -18,6 +18,8 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 
 - Show the selected day's meals and activities in an ordered timeline, such as breakfast, gym, lunch and dinner. Items may use a fixed list of broad timeboxes, such as morning, lunch, dinner or evening. Timeboxes are optional guidance, not enforced schedules; exact scheduled times are not required. Users can manually reorder items within the day.
 - Let the user open a timeline item to act on it; opening a workout gives access to its exercises and lets the user check them off.
+- Provide an ad hoc + action for adding a meal, workout or other activity to the day.
+- Show activities synchronised from Google Health, such as detected walks or strength sessions, on the timeline when available.
 - Let the user mark supplements as taken using a single daily button. Individual supplement tracking is out of scope.
 - Do not record an uncompleted planned meal as missed at the end of the day.
 
@@ -48,6 +50,8 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 - How are a planned item and its completion displayed after the plan is edited or the linked log is corrected or removed?
 - What are the full fixed timebox options?
 - How does an exercise checklist relate to individual set completion and partial workout sessions?
+- How should Google Health activities be ordered, presented and matched against Hanois activities to avoid confusing duplicates?
+- Which item types can be added using the ad hoc action, and what happens when adding one for a previous day?
 - How are available source updates presented and applied to existing templates and weekly plans?
 
 ## Related scope
