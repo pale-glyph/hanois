@@ -68,7 +68,7 @@ The dashboard combines nutrition, activity, measurements and workouts. Daily cal
 
 - Weight.
 - Waist measurements.
-- Daily steps, synchronised from Google Health; show progress against a step goal. Google Health API supports step counts, but whether it exposes the user's step goal remains to be verified.
+- Daily steps, synchronised from Google Health; show progress against a step goal. Google Health API supports step counts, but whether it exposes the user's step goal remains to be verified. If the goal is unavailable, the user can set it manually in Hanois.
 - Baseline calorie data.
 - Workouts and nutrition; details to be defined.
 
@@ -91,7 +91,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 ## Open questions
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
-- Can the Google Health API provide the user's step goal? If not, decide how the goal is set.
+- Can the Google Health API provide the user's step goal? If not, use the manually configured Hanois goal.
 - Which Open Food Facts CSV export and fields will be imported, and what licensing obligations apply?
 - How should ingredient quantities, portions, nutrition totals and macro composition percentages be calculated and displayed?
 - How should meal consumption be recorded, edited or deleted?
