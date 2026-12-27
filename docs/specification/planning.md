@@ -9,7 +9,7 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 ## Weekly templates and plans
 
 - A user can create a reusable weekly template containing planned meals, workout routines, cardio and sport sessions.
-- A user can apply a template to a particular week.
+- A user can apply a template to a particular week. If that week already has a plan, the newly applied template replaces it; existing food logs and workout records are preserved.
 - The resulting week's plan can be changed without changing the template.
 - Plans use copies of versioned content. A change to a shared source does not silently change an existing plan. When an updated version is available, the plan can offer the user a choice to use it.
 - Editing or removing a planned item does not change existing food logs or workout records.
@@ -45,7 +45,6 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 - How are planned meals presented when the user logs a different food instead?
 - How are available source updates presented and applied to existing templates and weekly plans?
 - Can a user move a planned activity to another day, and how does this interact with an existing session?
-- What happens if a user applies a template to a week that already has a plan?
 
 ## Related scope
 
