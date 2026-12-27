@@ -8,6 +8,10 @@ Hanois is an open-source, self-hosted health data platform. It aims to give peop
 
 The vision combines a health data hub and dashboard with first-party workout and nutrition features: people can store and explore their data, manage workouts and nutrition, and use their data outside Hanois.
 
+## Product direction
+
+Hanois should support a plan-and-execute workflow, helping users make plans, follow through and see their progress. Motivation and gamification are important to the product direction; the specific mechanisms remain to be designed.
+
 ## Application approach
 
 Hanois will start as a web application with routine synchronisation. Developing a dedicated Android app is deferred for later consideration.
@@ -88,5 +92,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What export format and level of detail will the first release support?
 - What are the requirements for deployment, privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
+- What planning, motivation and gamification features should the first release include?
+- Should calorie burn change the user's intake target or remaining allowance, and if so how?
 
 These questions are unresolved; this document does not prescribe an implementation or guarantee integration capabilities.
