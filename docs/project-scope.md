@@ -52,10 +52,21 @@ Manual entry of weight or other body metrics is out of scope. First-party workou
 
 The exact available data, historical coverage and sync behaviour remain to be confirmed.
 
+## Workouts
+
+Users create their own workouts and follow those workouts rather than relying on automatically selected exercises. Hanois should provide simple controls to:
+
+- Increase weights.
+- Increase repetitions.
+- Deload.
+
+The size, scope and behaviour of these adjustments are not yet defined. Workout creation, execution and history need further scoping.
+
 ## Open questions
 
 - Which baseline calorie and activity data are available from Google Health, and what historical coverage and sync behaviour apply?
-- Which workout and nutrition features are essential to the first release?
+- What should workout creation, execution and history include, and how should weight, repetition and deload adjustments work?
+- Which nutrition features are essential to the first release?
 - How should Hanois handle workouts available from Google Health alongside first-party workouts?
 - What Google Cloud, OAuth verification, and self-hosted deployment requirements apply to sign-in and health data access?
 - How should Hanois accounts, Google sign-in and Google Health data connections be linked, and what happens if access is revoked?
