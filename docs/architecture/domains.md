@@ -18,11 +18,12 @@ Health Data retains the original Google Health data alongside its Hanois represe
 - Logging a planned meal creates a Nutrition record; completing a planned workout creates or completes a Workouts session. Planning reflects completion without owning the underlying records.
 - Planning owns planned items and their completion state. A composed read view in ephemeral Redis presents the daily timeline using data from Planning, Workouts, Nutrition and Health data without taking ownership of their underlying records. It must be rebuildable from the owning domains if Redis is cleared and should allow entries from additional systems in future. For the initial implementation, relevant domain changes invalidate the affected user's cached timeline, which is rebuilt from owning domains on the next request. The invalidation transport, matching and grouping mechanisms remain to be designed.
 - Nutrition and dashboard views need health data such as calorie burn and steps without assuming a cross-database transaction or direct ownership of another domain's database.
+- When a sync changes health data, Health Data commits the changes and an outbox event in the same database transaction. The published event invalidates the affected user's timeline cache; the view is rebuilt on the next request.
 - Each domain uses its own transaction boundary and outbox when durable messages are needed. Interfaces, integration events, projections and failure handling remain open.
 
 ## Questions
 
-- How are timeline invalidations delivered, and how do additional systems contribute entries?
+- How do other domain changes invalidate timeline entries, and how do additional systems contribute entries?
 - Where do dashboard composition and calorie-target calculations belong?
 
 See [architecture overview](overview.md) and [planning specification](../specification/planning.md).
