@@ -12,6 +12,12 @@ The vision combines a health data hub and dashboard with first-party workout and
 
 Hanois should support a plan-and-execute workflow, helping users make plans, follow through and see their progress. Motivation and gamification are important to the product direction; the specific mechanisms remain to be designed.
 
+## Weekly planning
+
+Users create reusable meals and workout routines, then arrange them in a weekly plan. A plan can include different workout days and cardio days, such as a push/pull/legs routine with two cardio days. Users also plan meals across the week. The daily view helps them see the plan for the day and mark activities and meals as completed. A shopping guide helps users shop for the planned meals.
+
+The weekly plan's recurrence, editing and completion behaviour, cardio details, and how shopping quantities are calculated remain open questions.
+
 ## Application approach
 
 Hanois will start as a web application with routine synchronisation. Developing a dedicated Android app is deferred for later consideration.
@@ -92,7 +98,9 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What export format and level of detail will the first release support?
 - What are the requirements for deployment, privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
-- What planning, motivation and gamification features should the first release include?
+- How are weekly plans created, reused, edited and completed, including cardio activities?
+- How should the shopping guide calculate quantities and handle existing ingredients?
+- What additional motivation and gamification features should the first release include?
 - Should calorie burn change the user's intake target or remaining allowance, and if so how?
 
 These questions are unresolved; this document does not prescribe an implementation or guarantee integration capabilities.
