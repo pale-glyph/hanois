@@ -16,13 +16,17 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 
 ## Daily view
 
-- Show the meals and activities planned for the selected day.
+- Show the selected day's meals and activities in an ordered timeline, such as breakfast, gym, lunch and dinner.
+- Let the user open a timeline item to act on it; opening a workout gives access to its exercises and lets the user check them off.
 - Let the user mark supplements as taken using a single daily button. Individual supplement tracking is out of scope.
 - Do not record an uncompleted planned meal as missed at the end of the day.
 
 ## Meals
 
-- A user can mark a planned meal as eaten. This creates a food log entry and includes its nutrition in the daily totals.
+- A planned meal offers three responses: “Yes, I ate this”, “No, I skipped it”, and “No, I ate something else”.
+- Confirming the planned meal creates a food log entry and includes its nutrition in the daily totals.
+- Skipping the meal does not log it as eaten or count it as a failure.
+- If the user ate something else, they can log the food or meal actually eaten instead.
 - The user can choose the portion eaten without changing the saved meal.
 - A user can log a different meal or food without first changing the plan. Daily nutrition reflects actual logged consumption.
 - Historical food logs retain their original nutrition values when a meal or its ingredients change.
@@ -42,7 +46,8 @@ Help users plan meals and activity for a week, see what is planned for a day, an
 ## Open questions
 
 - How are a planned item and its completion displayed after the plan is edited or the linked log is corrected or removed?
-- How are planned meals presented when the user logs a different food instead?
+- How is the order of timeline items set, and are times required?
+- How does an exercise checklist relate to individual set completion and partial workout sessions?
 - How are available source updates presented and applied to existing templates and weekly plans?
 
 ## Related scope
