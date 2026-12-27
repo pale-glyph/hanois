@@ -7,7 +7,7 @@ Status: working draft.
 - Users can create meals from ingredients and define custom foods. Meals and custom foods are shared across the installation; their creator or an administrator can edit or archive them.
 - Hanois imports a known Open Food Facts CSV as a food data source.
 - Foods have nutrition values per 100 g or per 100 ml. Users enter the quantity used in a meal or eaten, and nutrition is calculated proportionally.
-- A meal's nutrition comes from its ingredients. Meals retain copied ingredient nutrition values rather than changing automatically when a source food changes.
+- A meal's nutrition comes from its ingredients. The user specifies how many servings the whole recipe makes; Hanois calculates nutrition per serving from the recipe total. Meals retain copied ingredient nutrition values rather than changing automatically when a source food changes.
 - When required nutritional values are missing from a food's data, Hanois asks the user to provide them. The food's creator or an administrator can supply values to update the shared food as a new version; existing snapshots and historical logs remain unchanged. Other users cannot update the shared food. Calories, protein, carbohydrates and fat are required before a food can be used.
 
 ## Logging and targets
@@ -21,7 +21,7 @@ Status: working draft.
 ## Open questions
 
 - How should users without permission request completion of an incomplete shared food?
-- How are meal servings specified, and are units beyond grams and millilitres needed?
+- Are food units beyond grams and millilitres needed?
 - How are macro percentages calculated and compared with targets?
 - How are incomplete, missing or delayed calorie-burn data handled?
 
