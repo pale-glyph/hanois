@@ -10,7 +10,7 @@ Identity manages Hanois users, human sign-in, application sessions and roles. It
 
 - Google is the initial sign-in provider. The SolidJS application uses a BFF in the main application process.
 - The initial administrator's email is provided to the pod as a Kubernetes Secret. A validated Google identity with a verified matching email can create the first administrator; the bootstrap operation must be atomic. V1 is intended for one user in practice, but the platform must support multiple users with isolated personal data. Invitations and additional-user onboarding are deferred.
-- The V1 user profile contains display name and email, refreshed from Google at sign-in. Verified provider issuer and subject remain the account identity.
+- The V1 user profile contains display name and email, refreshed from Google at sign-in when supplied. If a profile claim is absent, retain its previously stored value. Verified provider issuer and subject remain the account identity.
 - Users own their personal plans, templates, routines, sessions, food logs and health data. Shared food, meal and exercise definitions can be edited or archived by their creator or an administrator.
 - Signing in to Hanois does not itself authorise Google Health access; the user grants that separately. The Health Data connection must use the same verified Google identity as Hanois sign-in.
 - User deletion and disablement interfaces are deferred from V1; future lifecycle and cross-domain effects remain to be designed.
