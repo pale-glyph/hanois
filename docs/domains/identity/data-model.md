@@ -82,7 +82,7 @@ Proposed short-lived server-side record or equivalent protected flow state; its 
 3. Identity resolves the existing link, or creates the initial administrator and link only when the provider's verified email matches the initial administrator email supplied as a Kubernetes Secret to the pod.
 4. An active user receives an application session. Google Health authorisation is a separate flow and does not follow automatically from sign-in.
 
-Bootstrap must be atomic: concurrent first sign-ins cannot create multiple initial administrators. Only a validated provider identity with a verified email matching the injected bootstrap email can create the first administrator. Unknown identities after bootstrap are rejected until onboarding is defined. After linking, the account is identified by provider issuer and subject, not email. Changing the secret does not transfer or change the administrator account. Recovery is an explicit operator action rather than a new first-user signup. Exact email comparison and recovery procedure remain to be specified; never log the secret.
+Bootstrap must be atomic: concurrent first sign-ins cannot create multiple initial administrators. Only a validated provider identity with a verified email matching the injected bootstrap email can create the first administrator. Unknown identities after bootstrap are rejected until onboarding is defined. After linking, the account is identified by provider issuer and subject, not email. Changing the secret does not transfer or change the administrator account. Administrator recovery and replacement identity relinking are out of scope for V1. Exact email comparison remains to be specified; never log the secret.
 
 ## Indexes and integrity to consider
 
