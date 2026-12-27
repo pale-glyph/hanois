@@ -26,7 +26,7 @@ Status: proposals for review; these do not supersede agreed requirements. Open p
 ## Identity and Health Data
 
 - Associate an explicit Health Data connection with the signed-in Hanois user ID. Initiating a connection requires the authenticated user and separate provider consent; matching email does not create a connection or link accounts.
-- Health Data owns provider credentials and connection lifecycle. Identity sign-out ends the Hanois session but does not revoke the Health Data connection. Handling a connection belonging to a different Google identity remains a product decision.
+- Health Data owns provider credentials and connection lifecycle. Identity sign-out ends the Hanois session but does not revoke the Health Data connection. A Health Data connection must use the same verified Google identity as Hanois sign-in; a different identity is rejected. Exact verification and handling of mismatches remain to be designed.
 
 ## Events and scope
 
