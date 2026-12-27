@@ -34,6 +34,12 @@ Infrastructure hosting, Kubernetes deployment and ingress configuration are out 
 
 A self-hosted Hanois installation supports multiple users. Each user has their own account and private health data; one user's data must not be accessible to another user by default. The first user to register becomes the installation administrator. Additional users join by invitation, keeping registration private by default. Shared exercises, meals and custom foods can be edited or deleted by their creator or an administrator. The details of invitations and administration remain open questions.
 
+## Versions and copies
+
+Shared content is versioned. When a shared item is used in another item or plan, its relevant data is copied as a snapshot rather than dynamically changing with the source. For example, a meal copies its ingredients' nutrition values, and a plan keeps the meal version it was created with. Historical records retain the values that were used at the time.
+
+When a newer version of a planned item is available, the plan can indicate that it has changed and ask whether to use the new version. Updating is an explicit user choice. The exact scope of versioning, update prompts, and behaviour after deletion remain to be specified.
+
 ## Authentication and data access
 
 Google will be the first authentication provider for signing in to Hanois. The authentication design should leave room for additional providers in future; no additional provider is committed for the first release.
@@ -91,7 +97,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - How should ingredient quantities, portions, nutrition totals and macro composition percentages be calculated and displayed?
 - How should meal consumption be recorded, edited or deleted?
 - How should users create and manage shared custom foods?
-- How should changes or deletion of shared exercises, meals and custom foods affect existing routines and meal plans?
+- Which entities are versioned, how are snapshot update prompts presented, and how does deletion affect access to earlier versions?
 - How should Hanois handle workouts available from Google Health alongside first-party workouts?
 - What Google Cloud, OAuth verification, and self-hosted deployment requirements apply to sign-in and health data access?
 - How should Hanois accounts, Google sign-in and Google Health data connections be linked, and what happens if access is revoked?
