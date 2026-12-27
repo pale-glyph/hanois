@@ -4,7 +4,7 @@ Status: working draft. Product behaviour is defined in domain specifications; la
 
 ## Purpose and principles
 
-The SolidJS frontend is a responsive, dark-themed interface to Hanois through its BFF. Prioritise the daily plan and quick, low-friction logging. Use Tailwind-backed semantic tokens from the [visual guide](visual-guide.md). The UI must distinguish plans, actual records and estimated or synchronised data.
+The SolidJS frontend is a responsive, dark-themed interface to Hanois through its BFF. Prioritise the daily plan and quick, low-friction logging. Use Tailwind-backed semantic tokens from the [visual guide](visual-guide.md), with Iconify and Material icons where available. The UI must distinguish plans, actual records and estimated or synchronised data.
 
 ## Application areas
 
@@ -64,7 +64,7 @@ Navigation layout is a proposal to validate; no particular router, component lib
 
 ## Open questions
 
-- Confirm visual direction, palette, fonts and iconography in a rendered prototype.
+- Confirm visual direction, palette, fonts and the exact Material icon set in a rendered prototype.
 - Decide exact mobile and desktop navigation, dashboard hierarchy and timebox labels.
 - Define timeline matching presentation and how linked activities and corrections are shown.
 - Clarify how nutrition totals and partial synchronisation are presented when source data is incomplete.
