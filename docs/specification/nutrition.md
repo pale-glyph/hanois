@@ -12,7 +12,7 @@ Status: working draft.
 
 ## Logging and targets
 
-- Users can log meals or individual foods and specify the amount consumed. They can add or correct logs for past days.
+- Users can log meals or individual foods and specify the amount consumed. Meal logging defaults to one serving, which the user can change, including to a fractional amount. They can add or correct logs for past days.
 - Logging a planned meal adds it to the daily nutrition totals. Users can log something else without changing the plan.
 - A historical log retains the nutrition values recorded at the time, even if the source meal or food later changes.
 - The daily view shows consumed calories, protein, carbohydrates and fat, alongside logged foods and meals.
