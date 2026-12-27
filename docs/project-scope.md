@@ -10,7 +10,7 @@ The vision combines a health data hub and dashboard with first-party workout and
 
 ## Product direction
 
-Hanois should support a plan-and-execute workflow, helping users make plans, follow through and see their progress. Motivation and gamification are important to the product direction; the specific mechanisms remain to be designed.
+Hanois should support a plan-and-execute workflow, helping users make plans, follow through and see their progress. The first release focuses on the core platform and its planning and tracking workflows. Gamification is deferred.
 
 ## Weekly planning
 
@@ -50,7 +50,7 @@ People should be able to continue using their existing devices and apps while Ha
 
 ### Out of scope for the first release
 
-Manual entry of weight or other body metrics and shopping guides are out of scope for the first release. First-party workout and nutrition functionality remains in scope, with the exact features to be defined.
+Manual entry of weight or other body metrics, shopping guides and gamification are out of scope for the first release. First-party workout and nutrition functionality remains in scope, with the exact features to be defined.
 
 ### Initial data and dashboard
 
@@ -99,7 +99,6 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What are the requirements for deployment, privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
 - How are weekly plans completed, including cardio activities, and how do edits affect existing logs?
-- What additional motivation and gamification features should the first release include?
 - Should calorie burn change the user's intake target or remaining allowance, and if so how?
 
 These questions are unresolved; this document does not prescribe an implementation or guarantee integration capabilities.
