@@ -14,9 +14,9 @@ Hanois should support a plan-and-execute workflow, helping users make plans, fol
 
 ## Weekly planning
 
-Users create reusable meals and workout routines, then arrange them in a weekly plan. A plan can include different workout days and cardio days, such as a push/pull/legs routine with two cardio days. Users also plan meals across the week. The daily view helps them see the plan for the day and mark activities and meals as completed. A shopping guide helps users shop for the planned meals.
+Users create reusable meals and workout routines, then arrange them in a reusable weekly plan template. A template can be applied to a particular week; changes to that week's plan do not change the template. A plan can include different workout days and cardio days, such as a push/pull/legs routine with two cardio days. Users also plan meals across the week. The daily view helps them see the plan for the day and mark activities and meals as completed. A shopping guide helps users shop for the planned meals.
 
-The weekly plan's recurrence, editing and completion behaviour, cardio details, and how shopping quantities are calculated remain open questions.
+The weekly plan's completion behaviour, cardio details, and how shopping quantities are calculated remain open questions.
 
 ## Application approach
 
@@ -98,7 +98,7 @@ The precise CSV format and import process, applicable licensing obligations, ing
 - What export format and level of detail will the first release support?
 - What are the requirements for deployment, privacy, security and backups?
 - Which dashboard views and time ranges are needed for the first release?
-- How are weekly plans created, reused, edited and completed, including cardio activities?
+- How are weekly plans completed, including cardio activities, and how do edits affect existing logs?
 - How should the shopping guide calculate quantities and handle existing ingredients?
 - What additional motivation and gamification features should the first release include?
 - Should calorie burn change the user's intake target or remaining allowance, and if so how?
