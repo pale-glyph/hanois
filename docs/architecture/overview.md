@@ -12,7 +12,15 @@ The intended deployment environment is Kubernetes. Hosting and ingress configura
 
 - **Frontend:** SolidJS application for the Hanois user experience.
 - **Application:** C# process exposing application capabilities to the frontend. Its internal domain boundaries and deployment shape remain to be designed.
-- **Google Health worker:** separate, queue-driven process responsible for Google Health integration work. Multiple worker instances can run in parallel. Queue technology, job ownership and concurrency controls remain open.
+- **Google Health worker:** separate, queue-driven process responsible for Google Health integration work. Multiple worker instances can run in parallel. Jobs are delivered through NATS JetStream. Job ownership and concurrency controls remain open.
+
+## Persistence and messaging
+
+- PostgreSQL is the application database. Domain data ownership and the boundaries within the database remain to be designed.
+- NATS JetStream provides durable asynchronous messaging for work including Google Health synchronisation.
+- Use a transactional outbox when a database change must reliably trigger a message: persist the change and its outgoing message in the same PostgreSQL transaction, then publish asynchronously.
+- Design publishing and consumption to tolerate retries and duplicate delivery. Worker operations must be idempotent or otherwise protect against duplicate effects.
+- Exact stream and consumer configuration, ordering, retry, failure handling, and outbox dispatch remain to be specified.
 
 ## Architecture principles
 
@@ -38,8 +46,8 @@ The ownership of shared content, targets and measurements, as well as the relati
 ## Open design questions
 
 - Which bounded contexts and domain ownership boundaries best fit the workflows?
-- What data stores and queue technology should be used, and how should data ownership be enforced?
-- What are the application-to-worker contracts, scheduling, retry and idempotency requirements?
+- How should domain data ownership be enforced within PostgreSQL?
+- What are the application-to-worker contracts, scheduling, outbox dispatch, retry, ordering and idempotency requirements?
 - How are Google Health credentials and per-user sync jobs managed securely?
 - How will domains communicate in-process, and which interactions need durable asynchronous messaging?
 - What deployment units, operational observability and failure recovery does V1 require?
