@@ -44,7 +44,7 @@ Manual entry of weight or other body metrics is out of scope. First-party workou
 
 ### Initial data and dashboard
 
-The dashboard combines nutrition, activity, measurements and workouts. Daily calorie information is the primary focus; its exact presentation and relationship to activity data remain to be defined.
+The dashboard combines nutrition, activity, measurements and workouts. Daily calorie information is the primary focus: show calories consumed against the user's target and calories burned synchronised from Google Health. The exact presentation and how burn relates to the intake target remain to be defined.
 
 
 - Weight.
