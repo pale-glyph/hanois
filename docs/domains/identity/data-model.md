@@ -47,7 +47,7 @@ Proposed table: `external_identities`.
 | `created_at` | timestamp with time zone | Link creation time. |
 | `last_authenticated_at` | nullable timestamp with time zone | Optional operational metadata. |
 
-Unique constraint on `(issuer, subject)` prevents one provider identity linking to multiple users. Provider identity is resolved only from successfully validated sign-in claims. The V1 profile contains display name and email, refreshed from Google at sign-in. Link/unlink and missing-claim handling remain open. Google Health provider credentials are not stored here.
+Unique constraint on `(issuer, subject)` prevents one provider identity linking to multiple users. Provider identity is resolved only from successfully validated sign-in claims. The V1 profile contains display name and email, refreshed from Google at sign-in when supplied; an absent claim leaves the stored value unchanged. Link/unlink remains open. Google Health provider credentials are not stored here.
 
 ## BFF session
 
