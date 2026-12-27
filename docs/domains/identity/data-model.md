@@ -29,7 +29,7 @@ Proposed table: `users`.
 | `updated_at` | timestamp with time zone | Last account change. |
 | `last_sign_in_at` | nullable timestamp with time zone | Optional operational metadata; privacy and retention need review. |
 
-Proposed invariants: the role is required; disabled accounts cannot establish or use sessions; provider profile changes do not change the Hanois user ID. A single-user initial rollout does not justify a global singleton-user schema.
+User deletion and disablement interfaces are out of scope for V1. Proposed invariants: the role is required; disabled accounts cannot establish or use sessions; provider profile changes do not change the Hanois user ID. A single-user initial rollout does not justify a global singleton-user schema.
 
 ## External identity link
 
@@ -94,7 +94,7 @@ Bootstrap must be atomic: concurrent first sign-ins cannot create multiple initi
 ## Open decisions
 
 - What is the exact operator recovery procedure and email comparison policy?
-- What are the explicit account lifecycle and deletion policies, and how are other domains notified?
+- For a future release, what are account lifecycle and deletion policies, and how are other domains notified?
 - What Redis session key design, expiry implementation, cookie and CSRF controls apply?
 - How are missing profile claims handled and profile data retained after account removal?
 - Can one user link multiple identities or unlink the last identity, and how are additional providers introduced?
