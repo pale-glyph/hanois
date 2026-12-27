@@ -4,7 +4,7 @@ Status: initial working draft. This describes domain ownership and conceptual re
 
 ## Versioned documents
 
-Plans and related definitions are to be stored as versioned JSON documents. The exact set of document types, PostgreSQL representation, version metadata, update and query patterns remain to be designed. Document versions must support copied snapshots and preserve historical records as specified.
+Weekly templates, applied weekly plans, workout routines, meals and timeline data are to be stored as versioned JSON documents. Distinguish a document's schema version from its content revision: schema versions identify structure; revisions track changes to content. PostgreSQL representation, version metadata, update and query patterns remain to be designed. Document versions must support copied snapshots and preserve historical records as specified. Timeline documents are derived projections; source domains remain authoritative.
 
 ## Identity and Access
 
@@ -59,7 +59,7 @@ Timeline owns its PostgreSQL projection; source domains remain authoritative. Ev
 ## Cross-domain questions
 
 - Which aggregate boundaries and invariants apply within each domain?
-- Which definitions are versioned JSON documents, and how are document schema versions and content revisions represented?
+- How are document schema versions and content revisions represented, and are additional entities stored as versioned JSON documents?
 - What exact identity and version information travels in copies and integration events?
 - How should a planned item refer to multiple related records, corrections and grouped activities?
 - How are date, time zone and ordering represented consistently across domains?
