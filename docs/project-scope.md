@@ -60,9 +60,9 @@ Users create their own workouts and follow those workouts rather than relying on
 - Increase repetitions.
 - Deload.
 
-During a workout, show planned sets, repetitions and weights, and allow the user to override the numbers performed. The workout screen should use rows that can be added and removed, with fields for sets and weight. Include a cooldown/rest timer.
+During a workout, show planned sets, repetitions and weights, and allow the user to override the numbers performed. Each row represents one set, with editable fields for repetitions and weight; users can add or remove set rows. Include a cooldown/rest timer.
 
-The exact meaning of each row and field, the timer's behaviour, and the size and scope of progression adjustments are not yet defined. Workout creation and history need further scoping.
+The timer's behaviour and the size and scope of progression adjustments are not yet defined. Workout creation and history need further scoping.
 
 ## Open questions
 
