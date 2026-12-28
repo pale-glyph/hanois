@@ -1,6 +1,6 @@
 # Developer setup
 
-Use the .NET 10 SDK (global.json permits later 10.0 feature bands), Node 24 with npm 11, Docker and Helm 4. Run from the repository root. Hanois.slnx excludes apps/poc. Project files pin direct packages and packages.lock.json files lock transitives. The web package lock selects Solid 1, Vite 7, TypeScript 5 and Tailwind 4. The parse5 override picks up the patched parser used by the Solid compiler.
+Use the .NET 10 SDK (global.json permits later 10.0 feature bands), Node 24 with npm 11, Docker and Helm 4. Run from the repository root. Hanois.slnx builds src/Api, src/GoogleHealth, src/Projection and their shared test project src/SmokeTests. The PoC lives separately in apps/poc. Project files pin direct packages and packages.lock.json files lock transitives. The web package lock selects Solid 1, Vite 7, TypeScript 5 and Tailwind 4. The parse5 override picks up the patched parser used by the Solid compiler.
 
 ```sh
 dotnet tool restore

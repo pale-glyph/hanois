@@ -1,28 +1,6 @@
 {
   "version": 1,
   "dependencies": {
-    "net10.0": {
-      "hanois.healthdata": {
-        "type": "Project"
-      },
-      "hanois.identityandaccess": {
-        "type": "Project"
-      },
-      "hanois.infrastructure": {
-        "type": "Project"
-      },
-      "hanois.nutrition": {
-        "type": "Project"
-      },
-      "hanois.planning": {
-        "type": "Project"
-      },
-      "hanois.timeline": {
-        "type": "Project"
-      },
-      "hanois.workouts": {
-        "type": "Project"
-      }
-    }
+    "net10.0": {}
   }
 }

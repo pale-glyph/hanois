@@ -1,11 +1,1 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
-  <ItemGroup>
-    <ProjectReference Include="../IdentityAndAccess/Hanois.IdentityAndAccess.csproj" />
-    <ProjectReference Include="../Planning/Hanois.Planning.csproj" />
-    <ProjectReference Include="../Workouts/Hanois.Workouts.csproj" />
-    <ProjectReference Include="../Nutrition/Hanois.Nutrition.csproj" />
-    <ProjectReference Include="../HealthData/Hanois.HealthData.csproj" />
-    <ProjectReference Include="../Timeline/Hanois.Timeline.csproj" />
-    <ProjectReference Include="../Infrastructure/Hanois.Infrastructure.csproj" />
-  </ItemGroup>
-</Project>
+<Project Sdk="Microsoft.NET.Sdk.Web"></Project>

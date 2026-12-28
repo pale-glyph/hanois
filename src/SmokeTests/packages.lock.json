@@ -419,53 +419,19 @@
         "contentHash": "s2PcxHK4IYQ6gmD3VSBkym9tWGkFisKjcjWBdl7a+n4Yy66ae4beJ1ZdjDp060SSll4W3Rt4H2LW87dWckv+QQ=="
       },
       "hanois.api": {
-        "type": "Project",
-        "dependencies": {
-          "Hanois.HealthData": "[1.0.0, )",
-          "Hanois.IdentityAndAccess": "[1.0.0, )",
-          "Hanois.Infrastructure": "[1.0.0, )",
-          "Hanois.Nutrition": "[1.0.0, )",
-          "Hanois.Planning": "[1.0.0, )",
-          "Hanois.Timeline": "[1.0.0, )",
-          "Hanois.Workouts": "[1.0.0, )"
-        }
+        "type": "Project"
       },
       "hanois.googlehealth": {
         "type": "Project",
         "dependencies": {
-          "Hanois.HealthData": "[1.0.0, )",
-          "Hanois.Infrastructure": "[1.0.0, )",
           "Microsoft.Extensions.Hosting": "[10.0.9, )"
         }
-      },
-      "hanois.healthdata": {
-        "type": "Project"
-      },
-      "hanois.identityandaccess": {
-        "type": "Project"
-      },
-      "hanois.infrastructure": {
-        "type": "Project"
-      },
-      "hanois.nutrition": {
-        "type": "Project"
-      },
-      "hanois.planning": {
-        "type": "Project"
       },
       "hanois.projection": {
         "type": "Project",
         "dependencies": {
-          "Hanois.Infrastructure": "[1.0.0, )",
-          "Hanois.Timeline": "[1.0.0, )",
           "Microsoft.Extensions.Hosting": "[10.0.9, )"
         }
-      },
-      "hanois.timeline": {
-        "type": "Project"
-      },
-      "hanois.workouts": {
-        "type": "Project"
       }
     }
   }
