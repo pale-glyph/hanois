@@ -4,3 +4,24 @@
 **/node_modules
 **/dist
 src/poc
+
+# Local environment files and credentials
+**/.env
+**/.env.*
+**/*.env
+**/*.env.*
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12
+**/credentials.json
+**/secrets.json
+**/appsettings.Local.json
+!**/.env.example
+!**/.env.sample
+!**/*.env.example
+!**/*.env.sample
+!**/*.example.env
+!**/*.sample.env
+!**/credentials.example.json
+!**/secrets.example.json
