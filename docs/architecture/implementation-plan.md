@@ -10,7 +10,7 @@ Status: initial proposal for discussion.
 - A SolidJS frontend calls the main API.
 - Infrastructure adapters provide PostgreSQL, NATS JetStream, Redis and Google Health integrations where needed. Each domain owns its database; Timeline owns its durable PostgreSQL projection.
 
-Exact projects, dependency directions, runtime versions and package choices remain to be decided.
+The skeleton selects .NET 10 and the project graph in the [overview](overview.md#issue-6-implementation). See [development](../development.md) for locked dependencies and commands.
 
 ## Proposed first slice: plan to timeline
 

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@theme {
+  --color-canvas: #10151b;
+  --color-surface: #1a242d;
+  --color-primary: #e8edf2;
+  --color-accent: #7ed6c3;
+}
+body {
+  @apply bg-canvas text-primary;
+}

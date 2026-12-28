@@ -1,0 +1,50 @@
+{{- range $name, $spec := merge (dict "scheduler" .Values.scheduler) .Values.workloads }}
+{{- $id := printf "%s-%s" $.Release.Name $name }}
+{{- $scheduled := eq $name "scheduler" }}
+{{- $http := or (eq $name "api") (eq $name "web") }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $id }}
+automountServiceAccountToken: false
+{{ if $http }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $id }}
+spec:
+  selector:
+    app: {{ $id }}
+  ports:
+    - port: 8080
+{{ end }}
+---
+{{ if $scheduled }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ $id }}
+spec:
+  schedule: "*/15 * * * *"
+  suspend: true
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+{{ else }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $id }}
+spec:
+  replicas: {{ $spec.replicas }}
+  selector:
+    matchLabels:
+      app: {{ $id }}
+  template:
+{{ end }}
+{{- $pod := include "hanois.pod" (dict "root" $ "name" $name "id" $id "spec" $spec "http" $http "scheduled" $scheduled) }}
+{{ $pod | nindent (ternary 8 4 $scheduled) }}
+{{ end }}

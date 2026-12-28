@@ -17,3 +17,5 @@
 - [nutrition](domains/nutrition/README.md)
 - [health data](domains/health-data/README.md)
 - [timeline](domains/timeline/README.md)
+
+[Development](development.md) · [Helm deployment](deployment.md)

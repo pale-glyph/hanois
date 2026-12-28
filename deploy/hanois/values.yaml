@@ -1,0 +1,34 @@
+audience: hanois-internal
+verificationConfigMap: ""
+defaults:
+  tag: dev
+  resources:
+    requests: {cpu: 25m, memory: 64Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+  probe:
+    periodSeconds: 10
+    timeoutSeconds: 3
+workloads:
+  api:
+    repository: hanois/api
+    replicas: 1
+    env: {}
+    secrets: {}
+  web:
+    repository: hanois/web
+    replicas: 1
+    env: {}
+  projection:
+    repository: hanois/projection
+    replicas: 1
+    env: {}
+    secrets: {}
+  googlehealth:
+    repository: hanois/googlehealth
+    replicas: 1
+    env: {}
+    secrets: {}
+scheduler:
+  repository: hanois/googlehealth
+  env: {}
+  secrets: {}

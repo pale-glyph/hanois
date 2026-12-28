@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Api/Hanois.Api.csproj" />
+  <Project Path="src/GoogleHealth/Hanois.GoogleHealth.csproj" />
+  <Project Path="src/Projection/Hanois.Projection.csproj" />
+  <Project Path="src/SmokeTests/Hanois.SmokeTests.csproj" />
+</Solution>

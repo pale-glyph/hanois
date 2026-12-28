@@ -1,0 +1,19 @@
+defaults:
+  tag: dev
+workloads:
+  api:
+    env:
+      ASPNETCORE_ENVIRONMENT: Production
+    # secrets:
+    #   ConnectionStrings__Planning: {name: api-planning, key: url}
+    #   ConnectionStrings__Redis: {name: api-cache, key: url}
+  googlehealth:
+    # secrets:
+    #   ConnectionStrings__HealthData: {name: sync-health, key: url}
+    #   ConnectionStrings__Nats: {name: sync-nats, key: url}
+    replicas: 1
+  projection:
+    # secrets:
+    #   ConnectionStrings__Timeline: {name: projection-timeline, key: url}
+    #   ConnectionStrings__Nats: {name: projection-nats, key: url}
+    replicas: 1
