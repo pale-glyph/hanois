@@ -18,9 +18,7 @@ The SolidJS client accesses application capabilities through a Backend for Front
 
 ## Kubernetes service identity
 
-Kubernetes-hosted workers use service-account identity. The proposed mechanism is projected, short-lived ServiceAccount tokens with a Hanois-specific audience. The API would validate the token (for example through Kubernetes TokenReview), check its audience, map the verified service account to Hanois permissions, and authorise each operation. Kubernetes RBAC permissions alone do not grant permissions in Hanois. Token rotation, TokenReview access and availability, and development setup require decisions. API keys are out of scope for now.
-
-Reference: [Kubernetes service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/).
+The API validates workload identity locally using operator-provisioned public keys, without Kubernetes API access for this flow. See [Kubernetes workload authentication](../domains/infrastructure/kubernetes-auth.md). Hanois authorises verified service identities for specific operations. API keys are out of scope for now.
 
 ## Main application API: identity and access
 

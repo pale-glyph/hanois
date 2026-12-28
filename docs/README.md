@@ -3,9 +3,13 @@
 - [Project scope](project-scope.md)
 - [Project plan](project-plan.md)
 - [Cross-domain architecture](architecture/overview.md)
+- [UI specification](ui/specification.md)
+- [Visual and theming guide](ui/visual-guide.md)
 - [Domain boundaries](architecture/domains.md)
 
 ## Domains
+
+- [Infrastructure](domains/infrastructure/README.md)
 
 - [identity](domains/identity/README.md)
 - [planning](domains/planning/README.md)

@@ -9,7 +9,7 @@ Bring supported Google Health data into the user's self-hosted Hanois account wh
 ## Connection and permissions
 
 - Google is the first provider for signing in to Hanois.
-- The user must separately authorise access to Google Health data. The exact connection and consent flow remains to be designed.
+- The user must separately authorise access to Google Health data using the same verified Google identity as Hanois sign-in. Different identities are rejected. The exact connection, identity verification and consent flow remain to be designed.
 - Each user's Google Health connection and personal health data are isolated from other users.
 - If Google Health access is revoked or expires, stop syncing and keep previously imported data for now. Show the connection problem and provide a reconnect action.
 
