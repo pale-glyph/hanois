@@ -12,6 +12,7 @@ Current repository layout:
 
 | Path | Purpose |
 | --- | --- |
+| `src/` | Production hosts, web frontend and smoke tests. |
 | `apps/poc/` | Google Health integration proof of concept, using ASP.NET Core (.NET 10), static browser assets and deployment scripts. Experimental code, not the production architecture. |
 | `docs/` | Project scope, milestones and specifications. |
 | `docs/architecture/` | Cross-domain architecture, boundaries, contracts, data model and implementation proposals. |
@@ -87,4 +88,4 @@ Keep project documentation in `docs/` as Markdown. Keep this repository-wide age
 4. Update tests and documentation as appropriate, format and verify.
 5. Summarise the changes, checks performed and remaining limitations.
 
-Hanois.slnx contains three independent production hosts under src/ (Api, GoogleHealth and Projection) and one SmokeTests project. Organise API modules by folder and namespace. Keep worker jobs in their respective hosts and the PoC separate. See [development](docs/development.md) for restore, format, build, run and test commands. The skeleton pins CSharpier provisionally because csharpify could not be located. Use dotnet csharpier format src and npm run format in apps/web. Run Helm checks for deploy/hanois per [deployment](docs/deployment.md).
+Hanois.slnx contains three independent production hosts under src/ (Api, GoogleHealth and Projection) and one SmokeTests project. Organise API modules by folder and namespace. Keep worker jobs in their respective hosts and the PoC separate. See [development](docs/development.md) for restore, format, build, run and test commands. The skeleton pins CSharpier provisionally because csharpify could not be located. Use dotnet csharpier format src and npm run format in src/web. Run Helm checks for deploy/hanois per [deployment](docs/deployment.md).

@@ -22,7 +22,7 @@ jobs:
           dotnet restore Hanois.slnx --locked-mode
           dotnet build Hanois.slnx --no-restore
           dotnet test Hanois.slnx --no-build
-      - working-directory: apps/web
+      - working-directory: src/web
         run: |
           npm ci
           npm run check
