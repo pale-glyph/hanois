@@ -47,7 +47,7 @@ Keep project documentation in `docs/` as Markdown. Keep this repository-wide age
 - Dispose owned resources correctly; use `using` or `await using` as appropriate. Use structured logging.
 - Keep endpoint handlers and infrastructure adapters focused on translation and orchestration; do not place business rules in transport or persistence code.
 - Use exceptions for exceptional failures, not routine control flow. Handle expected validation, conflict and not-found outcomes explicitly.
-- Format C# with **csharpify** using the repository's configuration when available. Do not substitute a different formatter or impose manual formatting rules that conflict with it.
+- Format C# with **CSharpier** using the repository's configuration when available. Do not substitute a different formatter or impose manual formatting rules that conflict with it.
 
 ## TypeScript and SolidJS
 
@@ -63,7 +63,7 @@ Keep project documentation in `docs/` as Markdown. Keep this repository-wide age
 
 ## Formatting and verification
 
-- csharpify and Prettier are the formatting authorities for their respective languages. Use checked-in configurations and project scripts once available; do not invent formatter commands or replace tooling when configuration is missing.
+- CSharpier and Prettier are the formatting authorities for their respective languages. Use checked-in configurations and project scripts once available; do not invent formatter commands or replace tooling when configuration is missing.
 - Inspect project manifests and existing scripts for supported build, test, type-check, lint and formatting commands.
 - For the current proof of concept, build with `dotnet build src/poc/Hanois.csproj` using the .NET 10 SDK. Refer to its [README](src/poc/README.md) for local development and deployment.
 - Run the relevant formatter, build, type checks and tests before completing a code change, when tooling is available. Report checks that were not run or could not pass.
@@ -88,4 +88,4 @@ Keep project documentation in `docs/` as Markdown. Keep this repository-wide age
 4. Update tests and documentation as appropriate, format and verify.
 5. Summarise the changes, checks performed and remaining limitations.
 
-Hanois.slnx contains three independent production hosts under src/ (Api, GoogleHealth and Projection) and one SmokeTests project. Organise API modules by folder and namespace. Keep worker jobs in their respective hosts and the PoC separate. See [development](docs/development.md) for restore, format, build, run and test commands. The skeleton pins CSharpier provisionally because csharpify could not be located. Use dotnet csharpier format src/{Api,GoogleHealth,Projection,SmokeTests} and npm run format in src/web. Run Helm checks for deploy/hanois per [deployment](docs/deployment.md).
+Hanois.slnx contains three independent production hosts under src/ (Api, GoogleHealth and Projection) and one SmokeTests project. Organise API modules by folder and namespace. Keep worker jobs in their respective hosts and the PoC separate. See [development](docs/development.md) for restore, format, build, run and test commands. The skeleton pins CSharpier provisionally because CSharpier could not be located. Use dotnet csharpier format src/{Api,GoogleHealth,Projection,SmokeTests} and npm run format in src/web. Run Helm checks for deploy/hanois per [deployment](docs/deployment.md).

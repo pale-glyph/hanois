@@ -16,7 +16,7 @@ npm test
 npm run build
 ```
 
-Format from the root with `dotnet csharpier format src/{Api,GoogleHealth,Projection,SmokeTests}` and `npm --prefix src/web run format`. CSharpier is provisional pending identification of the requested csharpify package.
+Format from the root with `dotnet csharpier format src/{Api,GoogleHealth,Projection,SmokeTests}` and `npm --prefix src/web run format`.
 
 Start each process in its own terminal from the root. Open the URL printed by Vite and check the connection. Ctrl+C stops each host.
 
