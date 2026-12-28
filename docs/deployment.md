@@ -1,6 +1,14 @@
 # Development deployment
 
-One release groups four Deployments, two ClusterIP Services and a suspended scheduler. Use a development cluster with bound ServiceAccount token projection, cluster DNS, kubectl and Helm 4. For a local kind cluster with Docker, run from the root:
+One release groups four Deployments, two ClusterIP Services and a suspended scheduler. Use a development cluster with bound ServiceAccount token projection, cluster DNS, kubectl and Helm 4. ## Local installation
+
+Run `./deploy.sh` from the checkout with Docker, kubectl and Helm installed. The script builds and imports all four images with a fresh tag, installs or upgrades release dev in namespace hanois, waits for readiness and prints the localhost port-forward command. Run that command in a separate terminal. Repeat the script to deploy changes.
+
+On a single-node k3s server the script uses /etc/rancher/k3s/k3s.yaml and sudo for cluster access when KUBECONFIG is unset. Otherwise it uses the current context for kind, k3d, Minikube or Docker Desktop with shared images. Install the corresponding cluster CLI. Set LOADER to k3s, kind, k3d, minikube or docker to select explicitly. The workers idle and the scheduler stays suspended. Data services below are optional.
+
+## Manual installation
+
+For a local kind cluster with Docker, run from the root:
 
 ```sh
 kind create cluster --name hanois
