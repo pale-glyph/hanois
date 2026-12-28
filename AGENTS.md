@@ -18,7 +18,7 @@ Current repository layout:
 | `docs/domains/` | Domain-specific specifications for Identity, Planning, Workouts, Nutrition, Health Data, Timeline and Infrastructure. |
 | `docs/ui/` | Frontend specification and visual/theming guidance. |
 
-The planned production system comprises a C# application hosting the API and domain modules, standalone C# workers for Google Health synchronisation and Timeline projection, and a SolidJS/TypeScript frontend. Exact solution, project and package layout remains open; consult [the implementation plan](docs/architecture/implementation-plan.md) before creating new projects. Do not assume that planned components already exist.
+The production skeleton comprises a C# application hosting the API and domain modules, standalone C# workers for Google Health synchronisation and Timeline projection, and a SolidJS/TypeScript frontend. For future additions consult [the implementation plan](docs/architecture/implementation-plan.md) before creating new projects. Do not assume that planned components already exist.
 
 Keep project documentation in `docs/` as Markdown. Keep this repository-wide agent instruction file at the root. Update relevant documentation when implementation or agreed decisions change.
 
@@ -86,3 +86,5 @@ Keep project documentation in `docs/` as Markdown. Keep this repository-wide age
 3. Make the smallest complete change that meets the request.
 4. Update tests and documentation as appropriate, format and verify.
 5. Summarise the changes, checks performed and remaining limitations.
+
+Production projects live in Hanois.slnx under src/ (Api, GoogleHealth, Projection, SmokeTests and seven independent module libraries). Hosts reference modules directly. Keep module dependencies inward and the PoC separate. See [development](docs/development.md) for restore, format, build, run and test commands. The skeleton pins CSharpier provisionally because csharpify could not be located. Use dotnet csharpier format src and npm run format in apps/web. Run Helm checks for deploy/hanois per [deployment](docs/deployment.md).

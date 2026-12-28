@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="src/IdentityAndAccess/Hanois.IdentityAndAccess.csproj" />
+  <Project Path="src/Planning/Hanois.Planning.csproj" />
+  <Project Path="src/Workouts/Hanois.Workouts.csproj" />
+  <Project Path="src/Nutrition/Hanois.Nutrition.csproj" />
+  <Project Path="src/HealthData/Hanois.HealthData.csproj" />
+  <Project Path="src/Timeline/Hanois.Timeline.csproj" />
+  <Project Path="src/Infrastructure/Hanois.Infrastructure.csproj" />
+  <Project Path="src/Api/Hanois.Api.csproj" />
+  <Project Path="src/GoogleHealth/Hanois.GoogleHealth.csproj" />
+  <Project Path="src/Projection/Hanois.Projection.csproj" />
+  <Project Path="src/SmokeTests/Hanois.SmokeTests.csproj" />
+</Solution>

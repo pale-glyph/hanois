@@ -1,0 +1,35 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  skeleton:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: azure/setup-helm@v4
+        with:
+          version: v4.3.3
+      - run: |
+          dotnet tool restore
+          dotnet csharpier check src
+          dotnet restore Hanois.slnx --locked-mode
+          dotnet build Hanois.slnx --no-restore
+          dotnet test Hanois.slnx --no-build
+      - working-directory: apps/web
+        run: |
+          npm ci
+          npm run check
+          npm run typecheck
+          npm test
+          npm run build
+      - run: |
+          helm lint deploy/hanois -f deploy/example.yaml
+          helm template dev deploy/hanois -f deploy/example.yaml
+      - run: sh build-images.sh
