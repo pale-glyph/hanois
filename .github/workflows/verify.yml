@@ -18,7 +18,7 @@ jobs:
           version: v4.3.3
       - run: |
           dotnet tool restore
-          dotnet csharpier check src
+          dotnet csharpier check src/{Api,GoogleHealth,Projection,SmokeTests}
           dotnet restore Hanois.slnx --locked-mode
           dotnet build Hanois.slnx --no-restore
           dotnet test Hanois.slnx --no-build

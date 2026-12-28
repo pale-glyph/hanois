@@ -13,7 +13,7 @@ Current repository layout:
 | Path | Purpose |
 | --- | --- |
 | `src/` | Production hosts, web frontend and smoke tests. |
-| `apps/poc/` | Google Health integration proof of concept, using ASP.NET Core (.NET 10), static browser assets and deployment scripts. Experimental code, not the production architecture. |
+| `src/poc/` | Google Health integration proof of concept, using ASP.NET Core (.NET 10), static browser assets and deployment scripts. Experimental code, not the production architecture. |
 | `docs/` | Project scope, milestones and specifications. |
 | `docs/architecture/` | Cross-domain architecture, boundaries, contracts, data model and implementation proposals. |
 | `docs/domains/` | Domain-specific specifications for Identity, Planning, Workouts, Nutrition, Health Data, Timeline and Infrastructure. |
@@ -65,7 +65,7 @@ Keep project documentation in `docs/` as Markdown. Keep this repository-wide age
 
 - csharpify and Prettier are the formatting authorities for their respective languages. Use checked-in configurations and project scripts once available; do not invent formatter commands or replace tooling when configuration is missing.
 - Inspect project manifests and existing scripts for supported build, test, type-check, lint and formatting commands.
-- For the current proof of concept, build with `dotnet build apps/poc/Hanois.csproj` using the .NET 10 SDK. Refer to its [README](apps/poc/README.md) for local development and deployment.
+- For the current proof of concept, build with `dotnet build src/poc/Hanois.csproj` using the .NET 10 SDK. Refer to its [README](src/poc/README.md) for local development and deployment.
 - Run the relevant formatter, build, type checks and tests before completing a code change, when tooling is available. Report checks that were not run or could not pass.
 - Add or update tests for changed behaviour, especially domain invariants, authorisation, data isolation, source imports, concurrency, error handling and message retries.
 - Prefer deterministic tests with synthetic data. Do not require real provider accounts or shared live infrastructure for unit tests.
@@ -88,4 +88,4 @@ Keep project documentation in `docs/` as Markdown. Keep this repository-wide age
 4. Update tests and documentation as appropriate, format and verify.
 5. Summarise the changes, checks performed and remaining limitations.
 
-Hanois.slnx contains three independent production hosts under src/ (Api, GoogleHealth and Projection) and one SmokeTests project. Organise API modules by folder and namespace. Keep worker jobs in their respective hosts and the PoC separate. See [development](docs/development.md) for restore, format, build, run and test commands. The skeleton pins CSharpier provisionally because csharpify could not be located. Use dotnet csharpier format src and npm run format in src/web. Run Helm checks for deploy/hanois per [deployment](docs/deployment.md).
+Hanois.slnx contains three independent production hosts under src/ (Api, GoogleHealth and Projection) and one SmokeTests project. Organise API modules by folder and namespace. Keep worker jobs in their respective hosts and the PoC separate. See [development](docs/development.md) for restore, format, build, run and test commands. The skeleton pins CSharpier provisionally because csharpify could not be located. Use dotnet csharpier format src/{Api,GoogleHealth,Projection,SmokeTests} and npm run format in src/web. Run Helm checks for deploy/hanois per [deployment](docs/deployment.md).
