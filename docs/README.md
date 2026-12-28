@@ -18,4 +18,4 @@
 - [health data](domains/health-data/README.md)
 - [timeline](domains/timeline/README.md)
 
-[Development](development.md) · [Helm deployment](deployment.md)
+[Development](development.md) · [Helm deployment](deployment.md) · [CI/CD specification](ci-cd.md)
